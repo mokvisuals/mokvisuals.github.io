@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>mok.visuals portfolio</title>
+<meta name="description" content="mok.visuals · Football as art. Diseño gráfico deportivo para jugadores y clubes: matchdays, marca personal y social media rebrand.">
+<link rel="icon" href="img/marca/mk-icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: portfolio premium de un estudio deportivo, seguro y sin ruido
+   IDEA   el monograma MK: su muesca en V es la firma que recorta, revela y enmarca todo
+   PICTURE abanico de carteles reales en la portada; las piezas mandan en cada sección
+   COLOUR casi negro #06080B, tinta blanca, cian→azul de marca como único acento; banda clara para el proceso
+   TYPE   Archivo condensada 800-900 para titulares + Archivo normal para texto
+   LAYOUT portada: titular arriba a la izquierda y abanico a la derecha; en móvil titular, abanico y botones */
+:root{color-scheme:dark;--bg:#06080B;--bg2:#0C1117;--bg3:#121922;--ink:#F2F5F7;--mute:#8E9AA6;--line:rgba(255,255,255,.1);--c1:#00E1EB;--c2:#00BFE0;--c3:#0075C4;--grad:linear-gradient(135deg,#00E1EB 0%,#0075C4 100%);--paper:#EEF2F4;--ink2:#06080B;--gut:max(5vw,16px,env(safe-area-inset-left,0px));--gutr:max(5vw,16px,env(safe-area-inset-right,0px));--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+::selection{background:var(--c1);color:var(--ink2)}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto}
+.band{padding-block:clamp(72px,10vw,150px);padding-left:var(--gut);padding-right:var(--gutr)}
+.display{font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;line-height:.86;letter-spacing:-.01em;margin:0}
+.h2{font-size:clamp(56px,11vw,168px)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#C9D2DA;max-width:34em;margin:0}
+.kicker{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--c1);margin:0 0 22px}
+.kicker svg{width:18px;height:9px;fill:currentColor}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* botones con letras que ruedan */
+.btn{display:inline-flex;align-items:center;gap:12px;height:54px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;white-space:nowrap;transition:transform .4s var(--ease),background .3s}
+.btn-main{background:var(--grad);color:var(--ink2)}
+.btn-ghost{border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.btn .arr{width:14px;height:14px;transition:transform .4s var(--ease)}
+.btn:hover .arr{transform:translate(3px,-3px)}
+.roll{display:inline-flex;overflow:hidden;height:1.2em;line-height:1.2em}
+.roll span{display:inline-block;white-space:pre;transition:transform .45s var(--ease);transition-delay:calc(var(--i)*14ms);text-shadow:0 1.2em 0 currentColor}
+a:hover .roll span,button:hover .roll span{transform:translateY(-1.2em)}
+
+/* cabecera en cápsula */
+.top{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) var(--gutr) 12px var(--gut);background:rgba(6,8,11,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.pill{display:flex;align-items:center;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;padding:8px 0;font-weight:800;font-size:15px}
+.logo svg{width:38px;height:18px}
+.nav{display:flex;gap:clamp(20px,2.6vw,46px)}
+.nav a{display:flex;align-items:flex-start;gap:4px;padding:10px 0;font-size:15.5px;font-weight:800;letter-spacing:-.01em;color:#fff;transition:color .25s}
+.nav a span{position:relative}
+.nav a span::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--c1);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.nav sup{font-size:10px;font-weight:700;color:var(--mute);line-height:1;margin-top:-2px;transition:color .25s}
+.nav a:hover span::after,.nav a.on span::after{transform:scaleX(1)}
+.nav a:hover sup,.nav a.on sup{color:var(--c1)}
+.burger{display:none;width:46px;height:46px;border-radius:999px;position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:2px;background:#fff;transition:transform .4s var(--ease),top .4s var(--ease)}
+.burger i:first-child{top:18px}.burger i:last-child{top:26px}
+.menu-open .burger i:first-child{top:22px;transform:rotate(45deg)}
+.menu-open .burger i:last-child{top:22px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--bg);padding:calc(110px + env(safe-area-inset-top,0px)) var(--gutr) 40px var(--gut);display:flex;flex-direction:column;justify-content:space-between;clip-path:polygon(0 0,50% 0,100% 0,100% 0,50% 0,0 0);transition:clip-path .7s var(--ease);pointer-events:none}
+.menu-open .mnav{clip-path:polygon(0 0,50% 0,100% 0,100% 100%,50% 100%,0 100%);pointer-events:auto}
+.mnav ol{list-style:none;margin:0;padding:0;counter-reset:m}
+.mnav li{counter-increment:m;border-bottom:1px solid var(--line)}
+.mnav ol a{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(44px,13vw,80px);line-height:1;text-transform:uppercase}
+.mnav ol a::after{content:"0" counter(m);font:600 14px "Archivo";color:var(--c1)}
+.mnav p{margin:0;color:var(--mute);font-size:15px}
+.mnav p a{color:#fff;font-weight:600}
+
+/* precarga */
+.pre{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:clip-path .9s var(--ease) .1s;clip-path:polygon(0 0,50% 0,100% 0,100% 100%,50% 100%,0 100%)}
+.pre svg{width:min(42vw,240px);overflow:visible}
+.pre .pm{animation:inL 1s var(--ease) both}
+.pre .pk{animation:inR 1s var(--ease) .08s both}
+@keyframes inL{from{transform:translateX(-60%);opacity:0}}
+@keyframes inR{from{transform:translateX(60%);opacity:0}}
+.pre.out{clip-path:polygon(0 0,50% 0,100% 0,100% 0,50% 18%,0 0)}
+.pre.gone{display:none}
+
+/* portada */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:1fr auto;gap:0 3vw;padding:calc(130px + env(safe-area-inset-top,0px)) var(--gutr) 40px var(--gut);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;width:90vmax;height:90vmax;right:-35vmax;top:-30vmax;background:radial-gradient(closest-side,rgba(0,191,224,.22),rgba(0,117,196,.08) 55%,transparent 70%)}
+.hero-copy{align-self:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(76px,10.6vw,196px)}
+.hero h1 .dot{color:var(--c1)}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
+.ready .hero h1 .ln>span{transform:none}
+.ready .hero h1 .ln:nth-child(2)>span{transition-delay:.08s}
+.ready .hero h1 .ln:nth-child(3)>span{transition-delay:.16s}
+.hero .lead{margin-top:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.fan{position:relative;align-self:center;height:min(74svh,700px);perspective:1400px}
+.fan-in{position:absolute;inset:0;transition:transform .9s var(--ease)}
+.fan figure{position:absolute;left:50%;top:50%;margin:0;width:clamp(150px,17vw,280px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55);transform:translate(-50%,-50%) translateX(calc(var(--x)*1%)) translateY(calc(var(--y)*1%)) rotate(calc(var(--r)*1deg));transition:transform 1.1s var(--ease),filter .5s;opacity:0}
+.ready .fan figure{opacity:1}
+.fan figure img{width:100%;height:100%;object-fit:cover}
+.fan:hover figure{filter:brightness(.55)}
+.fan figure:hover{filter:none;z-index:9!important;transform:translate(-50%,-50%) translateX(calc(var(--x)*1%)) translateY(calc(var(--y)*1% - 4%)) rotate(0deg) scale(1.05)}
+.hero-foot{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:20px;padding-top:28px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.hero-foot b{color:var(--ink);font-weight:600}
+.scroll-cue{display:flex;align-items:center;gap:10px}
+.scroll-cue svg{width:14px;height:7px;fill:var(--c1);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+
+/* cinta */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;background:var(--bg2)}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}
+.mq span{display:flex;align-items:center;gap:34px;padding-right:34px;font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(34px,5vw,64px);text-transform:uppercase;line-height:1;white-space:nowrap}
+.mq svg{width:34px;height:16px;fill:var(--c1);flex:none}
+.mq .o{color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.5)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* dos puertas */
+.doors-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,64px)}
+.doors{display:flex;gap:14px;height:clamp(460px,62vh,640px)}
+.door{position:relative;flex:1;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:flex 1s var(--ease);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,38px)}
+.door:hover{flex:1.45}
+.door-art{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;gap:12px;opacity:.5;transition:opacity .8s,transform 1s var(--ease);transform:scale(1.04)}
+.door:hover .door-art{opacity:.95;transform:scale(1)}
+.door-art img{height:78%;width:auto;border-radius:10px;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.door-art img:nth-child(1){transform:rotate(-6deg) translateY(4%)}
+.door-art img:nth-child(3){transform:rotate(6deg) translateY(4%)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,0) 38%,rgba(6,8,11,0) 55%,rgba(6,8,11,.95) 100%);pointer-events:none}
+.door>*{position:relative;z-index:2}
+.door-top{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#C9D2DA}
+.door h3{font-size:clamp(46px,5.6vw,92px);margin:0 0 8px}
+.door p{margin:0;color:#C9D2DA;font-size:16px;max-width:28em}
+.door .go{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-weight:700;color:var(--c1)}
+
+/* secciones de servicio */
+.svc-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:end;margin-bottom:clamp(44px,6vw,80px)}
+.svc-head .h2 span{display:block}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0;border-top:1px solid var(--line);margin-bottom:clamp(50px,7vw,100px)}
+.perk{padding:26px 26px 26px 0;border-bottom:1px solid var(--line)}
+.perk+.perk{padding-left:26px;border-left:1px solid var(--line)}
+.perk h4{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:19px;font-weight:700}
+.perk h4 svg{width:16px;height:8px;fill:var(--c1);flex:none}
+.perk p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.5}
+
+/* cartas de jugador (cromo con muesca) */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:22px}
+.card{position:relative;display:block;height:100%;border-radius:18px;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.card-frame{position:relative;height:100%;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--bg3);clip-path:polygon(0 0,42% 0,50% 22px,58% 0,100% 0,100% 100%,0 100%)}
+.card-img{aspect-ratio:4/5;overflow:hidden}
+.card-img img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform 1.2s var(--ease)}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-shine{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none;mix-blend-mode:overlay}
+.card:hover .card-shine{opacity:1}
+.card-body{padding:20px 22px 22px;border-top:1px solid var(--line)}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.07);color:#C9D2DA;white-space:nowrap}
+.tag.of{background:var(--grad);color:var(--ink2)}
+.tag.co{border:1px solid rgba(255,255,255,.3);background:none}
+.card h3{font-size:clamp(40px,4vw,54px);margin:0}
+.card-meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:14.5px;color:var(--mute)}
+.card-meta b{color:var(--ink);font-weight:600}
+
+/* clubes */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:14.5px;font-weight:600;color:#C9D2DA;transition:background .25s,color .25s,border-color .25s}
+.chip:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.chip[aria-pressed=true]{background:#fff;color:var(--ink2);border-color:#fff}
+.chip-sep{width:1px;background:var(--line);margin:0 6px}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.proj{position:relative;display:block;border-radius:22px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:opacity .45s,transform .6s var(--ease)}
+.proj.hide{display:none}
+.proj-art{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--pc,#0b1a22)}
+.proj-art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,var(--pg,rgba(0,225,235,.5)),transparent 65%)}
+.proj-art img{position:absolute;top:50%;left:50%;height:84%;width:auto;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.5);transition:transform 1s var(--ease)}
+.proj-art img:nth-child(1){transform:translate(-125%,-48%) rotate(-7deg)}
+.proj-art img:nth-child(2){transform:translate(-50%,-50%);z-index:2}
+.proj-art img:nth-child(3){transform:translate(25%,-48%) rotate(7deg)}
+.proj:hover .proj-art img:nth-child(1){transform:translate(-138%,-50%) rotate(-10deg)}
+.proj:hover .proj-art img:nth-child(2){transform:translate(-50%,-53%) scale(1.03)}
+.proj:hover .proj-art img:nth-child(3){transform:translate(38%,-50%) rotate(10deg)}
+.proj-body{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:16px 18px 18px}
+.proj h3{font-size:clamp(30px,2.8vw,44px);margin:0 0 8px}
+.proj .arrow{flex:none;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .3s,border-color .3s,transform .5s var(--ease)}
+.proj:hover .arrow{background:var(--grad);border-color:transparent;transform:rotate(-45deg)}
+.proj:hover .arrow svg{stroke:var(--ink2)}
+.arrow svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+.soon{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,3vw,38px);border:1px dashed rgba(255,255,255,.22);background:transparent;min-height:300px}
+.soon h3{font-size:clamp(38px,4.2vw,64px)}
+.soon p{color:var(--mute);margin:14px 0 0;max-width:26em}
+.empty{padding:40px 0;color:var(--mute)}
+.card-you{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 40px;padding:clamp(24px,3vw,40px);border-radius:18px;border:1px dashed rgba(255,255,255,.22);transition:border-color .3s,background .3s}
+.card-you:hover{border-color:var(--c1);background:rgba(0,225,235,.04)}
+.card-you h3{font-size:clamp(40px,4vw,54px);margin:0 0 14px}
+.card-you p{margin:0;color:var(--mute)}
+.card-you .go{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700;color:var(--c1)}
+
+/* proceso: banda clara */
+.light{background:var(--paper);color:var(--ink2)}
+.light .lead{color:#3D4752}
+.light .kicker{color:var(--c3)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(44px,6vw,80px);border-top:2px solid var(--ink2)}
+.step{padding:26px 24px 0 0}
+.step+.step{padding-left:24px;border-left:1px solid rgba(6,8,11,.14)}
+.step .n{font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(64px,7vw,104px);line-height:.9;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h4{margin:16px 0 8px;font-size:21px;font-weight:800}
+.step p{margin:0;color:#3D4752;font-size:15.5px}
+
+/* sobre mí */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center}
+.app-stage{position:relative;aspect-ratio:1;border-radius:26px;display:grid;place-items:center;align-content:center;gap:22px;background:radial-gradient(60% 55% at 50% 45%,rgba(0,191,224,.22),transparent 70%),var(--bg2);border:1px solid var(--line);overflow:hidden;perspective:900px}
+.app-stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 30%,transparent 75%)}
+.app-icon{position:relative;width:46%;aspect-ratio:1;border-radius:22.5%;background:radial-gradient(circle at 34% 30%,#00E1EB,#00BFE0 38%,#0075C4 88%);display:grid;place-items:center;box-shadow:0 40px 80px rgba(0,117,196,.45),0 12px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .7s var(--ease);transform-style:preserve-3d}
+.app-icon::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%);pointer-events:none}
+.app-icon svg{width:64%;fill:#fff;filter:drop-shadow(0 4px 10px rgba(0,40,80,.35))}
+.app-stage:hover .app-icon{transform:translateY(-6px) rotateX(6deg) rotateY(-8deg) scale(1.03)}
+.app-badge{position:absolute;top:-6%;right:-6%;min-width:24%;height:24%;padding:0 6%;border-radius:999px;background:#FF3B30;color:#fff;font:700 clamp(14px,1.6vw,22px)/1 system-ui,-apple-system,sans-serif;display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg2)}
+.app-label{position:relative;font:600 clamp(15px,1.4vw,19px)/1 system-ui,-apple-system,sans-serif;color:#fff;letter-spacing:.01em}
+.about h2{font-size:clamp(46px,6.4vw,104px);margin-bottom:28px}
+.about p{color:#C9D2DA;font-size:17.5px;margin:0 0 16px;max-width:36em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border-top:1px solid var(--line)}
+.facts div{padding:18px 16px 0 0}
+.facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.facts b{display:block;font-variation-settings:"wdth" 62;font-weight:900;font-size:32px;line-height:1;text-transform:uppercase}
+.facts span{font-size:14px;color:var(--mute)}
+
+/* contacto: rellena la frase */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.phrase{font-size:clamp(28px,3.8vw,58px);line-height:1.35;font-weight:300;letter-spacing:-.015em;margin:0;max-width:22em}
+.phrase input{font:inherit;font-weight:600;color:#fff;background:transparent;border:0;border-bottom:2px solid rgba(255,255,255,.3);padding:0 4px;width:7.5em;max-width:100%;transition:border-color .3s}
+.phrase input:focus{outline:0;border-color:var(--c1)}
+.phrase input::placeholder{color:rgba(255,255,255,.28);font-weight:400}
+.opts{display:inline-flex;flex-wrap:wrap;gap:8px;vertical-align:middle;margin:6px 0}
+.opt{font-size:clamp(15px,1.2vw,17px);height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.28);font-weight:600;letter-spacing:0;transition:background .25s,color .25s}
+.opt[aria-pressed=true]{background:var(--grad);color:var(--ink2);border-color:transparent}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:44px}
+.send-row p{margin:0;color:var(--mute);font-size:15px}
+.out{margin-top:30px;padding:24px;border-radius:18px;background:var(--bg3);border:1px solid var(--line);max-width:760px}
+.out pre{white-space:pre-wrap;font:16px/1.6 "Archivo";margin:0 0 18px;color:#fff}
+.out .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.out small{color:var(--mute);font-size:14px}
+.err{color:#FF8A8A;font-size:15px;margin:14px 0 0}
+
+/* pie */
+.foot{padding:clamp(60px,8vw,110px) var(--gutr) calc(28px + env(safe-area-inset-bottom,0px)) var(--gut);overflow:hidden}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;margin-bottom:clamp(40px,6vw,80px)}
+.foot-top h3{font-size:clamp(40px,5vw,72px);max-width:9em}
+.foot-links{display:grid;grid-template-columns:repeat(2,auto);gap:10px 60px;font-size:16px;align-content:start}
+.foot-links a{color:#C9D2DA}
+.foot-links a:hover{color:#fff}
+.giant{display:flex;justify-content:center;padding:0 var(--gutr) 0 var(--gut);font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(60px,15.2vw,270px);line-height:.8;text-transform:uppercase;white-space:nowrap;letter-spacing:-.01em}
+.giant span{display:inline-block;transition:transform 1.4s var(--ease)}
+.giant .g1{transform:translateX(-14%)}
+.giant .g2{transform:translateX(14%)}
+.giant.in .g1,.giant.in .g2{transform:none}
+.giant .g1 i{font-style:normal;color:var(--c1)}
+.giant .g2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:30px;font-size:13.5px;color:var(--mute)}
+
+/* revelado con muesca en V */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rvv{clip-path:polygon(0 100%,50% 135%,100% 100%,100% 100%,0 100%);transition:clip-path 1.3s var(--ease)}
+.rvv.in{clip-path:polygon(0 0,50% 0,100% 0,100% 100%,0 100%)}
+
+/* página de proyecto */
+.page{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;clip-path:polygon(0 100%,50% 130%,100% 100%,100% 100%,0 100%);transition:clip-path .9s var(--ease);visibility:hidden}
+.page.open{clip-path:polygon(0 0,50% 0,100% 0,100% 100%,0 100%);visibility:visible}
+.page-bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) var(--gutr) 14px var(--gut);background:linear-gradient(var(--bg) 60%,transparent)}
+.back{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px 0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-weight:600;font-size:15px;background:rgba(10,14,19,.7)}
+.back svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+.page-hero{padding:clamp(30px,5vw,70px) var(--gutr) clamp(40px,5vw,70px) var(--gut);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:end}
+.page-hero h1{font-size:clamp(70px,12vw,200px)}
+.page-hero .lead{margin-top:24px}
+.spec{display:grid;grid-template-columns:auto 1fr;gap:0;border-top:1px solid var(--line);font-size:15.5px}
+.spec dt,.spec dd{margin:0;padding:13px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute);padding-right:28px}
+.spec dd{font-weight:600;text-align:right}
+.note{display:flex;gap:12px;align-items:flex-start;margin-top:22px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.05);font-size:14.5px;color:#C9D2DA}
+.note svg{width:16px;height:8px;fill:var(--c1);flex:none;margin-top:7px}
+.gallery{padding:0 var(--gutr) clamp(60px,8vw,120px) var(--gut);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px;align-items:start;grid-auto-flow:row dense}
+.gal-h{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 var(--gutr) 26px var(--gut);padding-top:22px;border-top:1px solid var(--line)}
+.gal-h .display{font-size:clamp(40px,5vw,76px)}
+.gal-h small{font-size:15px;font-weight:600;color:var(--mute);white-space:nowrap}
+.gal-h+.gallery{padding-bottom:clamp(50px,6vw,90px)}
+.gallery button{display:block;width:100%;margin:0 0 18px;border-radius:14px;overflow:hidden;break-inside:avoid;position:relative;background:var(--bg3)}
+.gallery img{width:100%;height:auto;transition:transform 1s var(--ease)}
+.gallery button:hover img{transform:scale(1.03)}
+.gallery figcaption{display:flex;justify-content:space-between;gap:10px;padding:14px 4px 0;font-size:14.5px;text-align:left}
+.gallery figcaption span{color:var(--mute)}
+.gallery figure{margin:0}
+.gallery figure button{margin:0}
+.gallery figure.pair{grid-column:span 2}
+.gallery figure.trip{grid-column:1/-1}
+.trip-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.trip-in button{border-radius:0!important}
+.trip-in button:first-child{border-radius:14px 0 0 14px!important}
+.trip-in button:last-child{border-radius:0 14px 14px 0!important}
+.pair-in{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.next{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(40px,6vw,80px) var(--gutr) calc(clamp(40px,6vw,80px) + env(safe-area-inset-bottom,0px)) var(--gut);border-top:1px solid var(--line)}
+.next small{display:block;color:var(--mute);font-size:14px;margin-bottom:8px}
+.next b{display:block;font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(46px,7vw,110px);line-height:.9;text-transform:uppercase;transition:color .3s}
+.next:hover b{color:var(--c1)}
+
+/* visor */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(4,6,8,.96);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.lb.open{opacity:1;visibility:visible}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) var(--gutr) 10px var(--gut);font-size:14.5px;color:#C9D2DA}
+.lb-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-slide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px var(--gutr) 10px var(--gut);min-height:0}
+.lb-slide img{max-height:calc(100svh - 170px);max-width:100%;width:auto;border-radius:10px;object-fit:contain}
+.lb-slide p{margin:14px 0 0;font-size:15px;color:#C9D2DA;text-align:center}
+.lb-nav{display:flex;justify-content:center;gap:12px;padding:6px 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.circ{width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;transition:background .25s}
+.circ:hover{background:rgba(255,255,255,.1)}
+.circ svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+
+/* cursor propio */
+.cur{position:fixed;z-index:200;left:0;top:0;pointer-events:none;mix-blend-mode:normal;display:none}
+.cur-dot{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--c1)}
+.cur-ring{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1px solid rgba(255,255,255,.5);display:grid;place-items:center;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s,border-color .35s}
+.cur-ring b{font-size:13px;font-weight:700;color:var(--ink2);opacity:0;transition:opacity .2s}
+.cur.big .cur-ring{width:88px;height:88px;margin:-44px 0 0 -44px;background:var(--c1);border-color:transparent}
+.cur.big .cur-ring b{opacity:1}
+.cur.big .cur-dot{opacity:0}
+@media (pointer:fine) and (hover:hover){.cur{display:block}}
+
+
+/* anillo de clientes */
+.ring-band{padding-block:clamp(30px,5vw,70px) clamp(70px,9vw,130px);overflow:hidden;border-top:1px solid var(--line)}
+.ring-head{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;padding-left:var(--gut);padding-right:var(--gutr);max-width:1320px;margin:0 auto}
+.ring-head h2{font-size:clamp(46px,7vw,110px)}
+.ring-stage{position:relative;height:clamp(280px,34vw,470px);perspective:1400px;perspective-origin:50% 30%;margin-top:clamp(10px,3vw,40px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ring-stage.drag{cursor:grabbing}
+.ring{position:absolute;left:50%;top:40%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-8deg) rotateZ(-5deg)}
+@media (max-width:599px){.ring{top:44%;transform:none;transform-style:flat}}
+.ring-item{position:absolute;left:0;top:0;width:var(--w,120px);height:var(--w,120px);margin:calc(var(--w,120px)/-2) 0 0 calc(var(--w,120px)/-2);display:grid;place-items:center;will-change:transform,opacity}
+.ring-item img{max-width:100%;max-height:100%;width:auto;height:auto;pointer-events:none;-webkit-user-drag:none}
+.ring-cap{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:clamp(24px,3vw,44px);font-size:15px;color:var(--mute)}
+.ring-cap b{color:var(--ink);font-weight:700;min-width:12ch;text-align:left}
+.ring-cap svg{width:16px;height:8px;fill:var(--c1)}
+
+/* impacto: perfil simulado + cifras grandes */
+.impact{position:relative;overflow:clip;background:radial-gradient(120% 70% at 85% 0%,rgba(0,117,196,.28),transparent 60%),var(--bg)}
+.impact-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(40px,6vw,90px)}
+.impact-head h2 span{display:block}
+.impact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,110px)}
+.phone-wrap{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));align-self:start;display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{position:relative;width:min(100%,360px);aspect-ratio:9/18.5;border-radius:44px;padding:12px;background:#0f141a;border:1px solid rgba(255,255,255,.14);box-shadow:0 50px 100px rgba(0,0,0,.6),inset 0 0 0 2px #1b232c}
+.screen{--u:calc(100cqw / 336);container-type:inline-size;position:relative;height:100%;border-radius:33px;overflow:hidden;background:#fff;color:#111;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+.notch{position:absolute;top:8px;left:50%;width:92px;height:24px;margin-left:-46px;border-radius:20px;background:#0f141a;z-index:5}
+.ph-top{display:flex;justify-content:space-between;align-items:center;padding:calc(42*var(--u)) calc(16*var(--u)) calc(8*var(--u));font-weight:700;font-size:calc(15*var(--u))}
+.ph-top span{display:flex;gap:4px;align-items:center}
+.ph-prof{display:flex;align-items:center;gap:calc(12*var(--u));padding:calc(6*var(--u)) calc(16*var(--u))}
+.ph-av{flex:none;width:calc(66*var(--u));height:calc(66*var(--u));border-radius:50%;display:grid;place-items:center;background:#e6e6e6;transition:background .6s}
+.ph-av svg{width:calc(34*var(--u));height:calc(34*var(--u));fill:#9aa0a6;transition:fill .6s}
+.s2 .ph-av,.s3 .ph-av{background:var(--grad)}
+.s2 .ph-av svg,.s3 .ph-av svg{fill:#fff}
+.ph-stats{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.ph-stats b{display:block;font-size:calc(16*var(--u));font-variant-numeric:tabular-nums}
+.ph-stats small{font-size:calc(11*var(--u));color:#555}
+.ph-bio{padding:calc(4*var(--u)) calc(16*var(--u)) calc(8*var(--u));font-size:calc(12.5*var(--u));line-height:1.35}
+.ph-bio b{display:flex;align-items:center;gap:calc(8*var(--u));font-size:calc(13*var(--u))}
+.ph-btns{display:grid;grid-template-columns:1fr 1fr;gap:calc(6*var(--u));padding:0 calc(16*var(--u)) calc(10*var(--u))}
+.ph-btns span{height:calc(30*var(--u));border-radius:calc(8*var(--u));background:#efefef;display:grid;place-items:center;font-size:calc(12.5*var(--u));font-weight:600}
+.ph-btns span:first-child{background:#1877f2;color:#fff}
+.ph-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;flex:1;align-content:start}
+.tile{position:relative;aspect-ratio:4/5;perspective:600px}
+.tile>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .8s var(--ease);transition-delay:calc(var(--d)*70ms)}
+.t-plain{display:grid;place-items:center;text-align:center;padding:6px;background:#dcdcdc;color:#555;font:600 calc(10*var(--u))/1.2 Arial,sans-serif;text-transform:uppercase}
+.t-plain:nth-child(odd){background:#cfcfd4}
+.t-art{transform:rotateY(180deg);background:#000}
+.t-art img{width:100%;height:100%;object-fit:cover}
+.s2 .t-plain,.s3 .t-plain{transform:rotateY(-180deg)}
+.s2 .t-art,.s3 .t-art{transform:rotateY(0)}
+.ph-like{position:absolute;right:16px;bottom:22%;display:flex;flex-direction:column;gap:6px;pointer-events:none;z-index:4}
+.ph-like i{width:30px;height:30px;border-radius:50%;background:#ff3b5c;display:grid;place-items:center;opacity:0}
+.ph-like i svg{width:16px;height:16px;fill:#fff}
+.s2 .ph-like i,.s3 .ph-like i{animation:float 2.4s var(--ease) infinite;animation-delay:calc(var(--k)*.45s)}
+@keyframes float{0%{opacity:0;transform:translateY(30px) scale(.6)}20%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-90px) scale(.9)}}
+.toast{position:absolute;left:calc(10*var(--u));right:calc(10*var(--u));bottom:calc(14*var(--u));z-index:6;display:flex;gap:calc(10*var(--u));align-items:center;padding:calc(10*var(--u)) calc(12*var(--u));border-radius:calc(16*var(--u));background:rgba(245,245,247,.97);box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:calc(12.5*var(--u));line-height:1.3;transform:translateY(160%);opacity:0;transition:transform .7s var(--ease),opacity .5s}
+.toast i{flex:none;width:calc(32*var(--u));height:calc(32*var(--u));border-radius:calc(9*var(--u));background:var(--grad);display:grid;place-items:center}
+.toast i svg{width:16px;height:16px;fill:#fff}
+.toast small{display:block;color:#666}
+.s3 .toast{transform:none;opacity:1}
+.ph-badge{padding:calc(3*var(--u)) calc(8*var(--u));border-radius:999px;background:#00a86b;color:#fff;font:700 calc(10.5*var(--u)) system-ui;opacity:0;transform:scale(.6);transition:opacity .4s,transform .5s var(--ease)}
+.s2 .ph-badge,.s3 .ph-badge{opacity:1;transform:none}
+.sim{font-size:13px;color:var(--mute)}
+.swipe{display:none;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;font-weight:600;color:var(--c1)}
+.swipe svg{width:14px;height:7px;fill:currentColor;transform:rotate(-90deg)}
+.isteps{display:flex;flex-direction:column}
+.istep{min-height:68vh;display:flex;flex-direction:column;justify-content:center;padding:30px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .5s;cursor:pointer}
+.istep.on{opacity:1}
+.istep .n{font-size:14px;font-weight:700;color:var(--c1);margin-bottom:14px}
+.istep h3{font-size:clamp(44px,5.4vw,86px);margin:0 0 18px}
+.istep p{margin:0;color:#C9D2DA;font-size:18px;max-width:30em}
+.istep ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.istep li{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600}
+.istep li svg{width:14px;height:7px;fill:var(--c1);flex:none}
+.big-stats{margin-top:clamp(70px,9vw,140px);border-top:1px solid var(--line)}
+.bstat{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:20px clamp(20px,4vw,60px);padding:clamp(18px,2.4vw,34px) 0;border-bottom:1px solid var(--line);overflow:hidden;cursor:default}
+.bstat::before{content:"";position:absolute;inset:0;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease);z-index:0}
+.bstat:hover::before,.bstat.tap::before{transform:scaleX(1)}
+.bstat>*{position:relative;z-index:1;transition:color .4s}
+.bstat:hover>*,.bstat.tap>*{color:var(--ink2)!important}
+.bstat .i{font-size:14px;font-weight:700;color:var(--c1);width:2.5em}
+.bstat .num{font-variation-settings:"wdth" 62;font-weight:900;font-size:clamp(76px,13vw,210px);line-height:.85;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bstat .lab{font-size:clamp(17px,1.6vw,22px);font-weight:600;line-height:1.3}
+.bstat .lab small{display:block;margin-top:6px;font-size:14px;font-weight:500;color:var(--mute)}
+.bstat .demo{display:inline-block;margin-top:10px;padding:3px 9px;border-radius:999px;border:1px dashed currentColor;font-size:12.5px;font-weight:600;color:#FFB86B}
+@media (max-width:600px){
+.impact-head,.impact-grid{grid-template-columns:minmax(0,1fr)}
+.phone-wrap{position:relative;top:auto}
+.phone{width:auto;height:min(64svh,560px)}
+.isteps{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*var(--gutr)) 0 calc(-1*var(--gut));padding:4px var(--gutr) 6px var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
+.isteps::-webkit-scrollbar{display:none}
+.istep{flex:0 0 min(84%,420px);scroll-snap-align:start;min-height:auto;padding:24px 20px;border:1px solid var(--line);border-radius:18px;background:var(--bg2);opacity:1}
+.istep.on{border-color:var(--c1)}
+.istep h3{font-size:clamp(36px,10vw,52px)}
+.istep p{font-size:16px}
+.swipe{display:flex!important}
+.bstat{grid-template-columns:minmax(0,1fr);gap:8px}
+.bstat .i{width:auto}
+}
+
+/* balón que cruza la sección Trabajos y se queda como punto final */
+#trabajos{position:relative}
+.ball-slot{display:inline-block;width:.34em;height:.34em;margin-left:.06em;vertical-align:baseline}
+.ball{position:absolute;left:0;top:0;width:300px;height:300px;z-index:20;pointer-events:none;transform-origin:0 0;will-change:transform;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.ball.rest{pointer-events:auto;cursor:pointer}
+.ball-css{border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dfe8ee 45%,#00BFE0 80%,#0075C4)}
+.wordlit span{transition:opacity .25s linear}
+
+/* portada: frase gigante que corre mientras suben los diseños */
+.hx{position:relative;height:430svh}
+.hx-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(70% 60% at 50% 55%,rgba(0,117,196,.18),transparent 70%),var(--bg)}
+.hx-line{position:absolute;left:0;top:50%;margin:0;width:max-content;display:flex;align-items:center;gap:.22em;white-space:nowrap;font-variation-settings:"wdth" 62;font-weight:900;text-transform:uppercase;font-size:clamp(120px,21vw,400px);line-height:.8;letter-spacing:-.01em;transform:translate3d(4vw,-50%,0);will-change:transform;z-index:1}
+.hx-mk{height:.62em;width:auto;flex:none;fill:var(--c1)}
+.hx-line span{flex:none}
+.hx-line span:nth-of-type(2n){background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx-cards{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hx-card{position:absolute;left:0;top:0;width:var(--cw);pointer-events:auto;will-change:transform;border-radius:16px;padding:6px;background:linear-gradient(145deg,#3a4652,#11161c 40%,#2b343d);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .3s}
+.hx-card:hover{box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 2px var(--c1)}
+.hx-card img{display:block;width:100%;height:auto;border-radius:11px}
+.hx-card .n{position:absolute;top:16px;right:16px;padding:5px 10px;border-radius:999px;background:rgba(6,8,11,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:#fff}
+.hx-card .cap{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(6,8,11,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13.5px;line-height:1.25}
+.hx-card .cap b{display:block;font-size:14.5px}
+.hx-card .cap small{color:var(--mute)}
+.hx-card .cap .tag{height:22px;font-size:12px;flex:none}
+.hx-top{position:absolute;z-index:3;left:var(--gut);right:var(--gutr);top:calc(92px + env(safe-area-inset-top,0px));display:flex;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.hx-top b{color:var(--ink);font-weight:700}
+.hx-count{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.hx-foot{position:absolute;z-index:3;left:var(--gut);right:var(--gutr);bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;justify-content:flex-end;align-items:end;gap:20px;font-size:15px;color:#C9D2DA}
+.hx-foot p{margin:0;max-width:28em}
+@media (max-width:600px){
+.hx{height:330svh}
+.hx-line{font-size:clamp(76px,24vw,120px)}
+.hx-top{top:calc(80px + env(safe-area-inset-top,0px));font-size:13px}
+.hx-top span:last-child{display:none}
+.hx-foot{font-size:14px}
+.hx-card{width:40vw}
+.hx-card.wide{width:64vw}
+.hx-card .cap{font-size:10px;padding:5px 7px;left:6px;right:6px;bottom:6px;border-radius:8px}
+.hx-card .cap b{font-size:10.5px;line-height:1.2}
+.hx-card .cap small,.hx-card .cap .tag{display:none}
+.hx-card .n{font-size:10px;padding:3px 7px;top:8px;right:8px}
+.hx-card{padding:4px;border-radius:12px}
+.hx-card img{border-radius:9px}
+.hx-card .n{top:12px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){.hx{height:auto}.hx-pin{position:relative}}
+/* adaptación */
+@media (max-width:1020px) and (min-width:601px){.nav{gap:clamp(12px,1.6vw,22px)}.nav a{font-size:13.5px}.logo span{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card h3{font-size:clamp(28px,3.6vw,38px)}.card-meta{font-size:13px}.proj .card-tags .tag:not(:first-child){display:none}.proj h3{font-size:clamp(22px,2.9vw,30px)}.proj-body{padding:12px 14px 14px}.proj .arrow{width:40px;height:40px}}
+@media (max-width:600px){
+.nav{display:none}
+.burger{display:block}
+.mnav{display:flex!important}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.step:nth-child(3){padding-left:0;border-left:0}
+.step:nth-child(n+3){padding-top:34px}
+.page-hero{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding-top:calc(108px + env(safe-area-inset-top,0px))}
+.fan{height:min(56svh,470px);margin-top:10px}
+.fan figure{width:clamp(130px,34vw,220px)}
+.hero-foot .scroll-cue{display:none}
+.svc-head,.about{grid-template-columns:minmax(0,1fr)}
+.doors{flex-direction:column;height:auto}
+.door{min-height:430px}
+.door:hover{flex:1}
+.app-stage{max-width:520px}
+}
+@media (max-width:600px){
+.nav{display:none}
+.burger{display:block}
+.logo span{display:none}
+.hero .lead{margin-top:22px}
+.ctas .btn{flex:1;justify-content:center}
+.perk,.perk+.perk{padding:20px 0;border-left:0}
+.steps{grid-template-columns:minmax(0,1fr)}
+.step,.step+.step,.step:nth-child(3){padding:26px 0 0;border-left:0}
+.step+.step{border-top:1px solid rgba(6,8,11,.14);margin-top:26px}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.card,.card-frame{border-radius:10px}
+.card-frame{clip-path:polygon(0 0,40% 0,50% 10px,60% 0,100% 0,100% 100%,0 100%)}
+.card-body{padding:8px 8px 10px}
+.card-tags{display:none}
+.card h3{font-size:clamp(15px,4.6vw,20px);line-height:.95}
+.card-meta{display:block;margin-top:5px;font-size:11px;line-height:1.25}
+.card-meta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-meta b{display:block;margin-top:2px;color:var(--c1)}
+.card-you{padding:18px}
+.card-you h3{font-size:30px}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.proj{border-radius:12px}
+.proj-art{aspect-ratio:1/1.05}
+.proj-art img{height:78%;border-radius:6px}
+.proj-body{padding:10px 10px 12px;gap:6px}
+.proj h3{font-size:clamp(17px,5vw,22px);margin:0;line-height:.95}
+.proj .card-tags{display:flex;margin-bottom:6px;gap:4px}
+.proj .card-tags .tag:not(:first-child){display:none}
+.proj .tag{height:20px;font-size:11px;padding:0 8px}
+.proj .arrow{display:none}
+.facts b{font-size:26px}
+.foot-links{grid-template-columns:auto auto;gap:10px 34px}
+.gallery{gap:14px 6px}
+.gallery button{border-radius:8px}
+.gallery figcaption{display:block;padding:6px 2px 0;font-size:11px;line-height:1.25}
+.gallery figcaption b{display:block;font-weight:600}
+.gallery figcaption span{display:none}
+.gallery figure.trip figcaption span,.gallery figure.pair figcaption span{display:block}
+.trip-in{gap:2px}
+.trip-in button:first-child{border-radius:8px 0 0 8px!important}
+.trip-in button:last-child{border-radius:0 8px 8px 0!important}
+.pair-in{gap:4px}
+.phrase input{width:100%}
+.next{flex-direction:column;align-items:flex-start}
+}
+@media (min-width:601px){.mnav{display:none}}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.rv,.rvv{opacity:1;transform:none;clip-path:none}
+.hero h1 .ln>span{transform:none}
+.fan figure{opacity:1}
+.giant .g1,.giant .g2{transform:none}
+}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 1476 700"><path d="M0 0L414 346L828 0V700H0Z"/><path d="M886 0H1476L1185 350L1476 700H886Z"/></symbol>
+  <symbol id="v" viewBox="0 0 20 10"><path d="M0 0H6L10 4L14 0H20L10 10Z"/></symbol>
+  <symbol id="ar" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+</svg>
+
+<div class="pre" id="pre" aria-hidden="true">
+  <svg viewBox="0 0 1476 700"><path class="pm" fill="#fff" d="M0 0L414 346L828 0V700H0Z"/><path class="pk" fill="url(#pg)" d="M886 0H1476L1185 350L1476 700H886Z"/><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E1EB"/><stop offset="1" stop-color="#0075C4"/></linearGradient></defs></svg>
+</div>
+
+<div class="cur" id="cur" aria-hidden="true"><div class="cur-ring"><b id="curLabel">Ver</b></div><div class="cur-dot"></div></div>
+
+<header class="top" id="top">
+  <div class="pill">
+    <a class="logo" href="#inicio" aria-label="mok.visuals, inicio"><svg fill="#fff"><use href="#mk"/></svg><span>mok.visuals</span></a>
+  </div>
+  <div class="pill">
+    <nav class="nav" aria-label="Principal">
+      <a href="#jugadores" data-sec="jugadores"><span>Jugadores</span><sup>01</sup></a>
+      <a href="#clubes" data-sec="clubes"><span>Clubes</span><sup>02</sup></a>
+      <a href="#impacto" data-sec="impacto"><span>Impacto</span><sup>03</sup></a>
+      <a href="#clientes" data-sec="clientes"><span>Clientes</span><sup>04</sup></a>
+      <a href="#proceso" data-sec="proceso"><span>Proceso</span><sup>05</sup></a>
+      <a href="#sobre-mi" data-sec="sobre-mi"><span>Estudio</span><sup>06</sup></a>
+      <a href="#contacto" data-sec="contacto"><span>Contacto</span><sup>07</sup></a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Menú móvil">
+  <ol>
+    <li><a href="#jugadores">Jugadores</a></li>
+    <li><a href="#clubes">Clubes</a></li>
+    <li><a href="#impacto">Impacto</a></li>
+    <li><a href="#clientes">Clientes</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#sobre-mi">Estudio</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ol>
+  <p>Football as art · <a href="https://www.instagram.com/mok.visuals/">@mok.visuals</a></p>
+</nav>
+
+<main>
+<section class="hx" id="inicio" aria-label="Portada">
+  <div class="hx-pin">
+    <div class="hx-top">
+      <span><b>mok.visuals</b> · Diseño gráfico deportivo</span>
+      <span class="hx-count" id="hxCount" aria-hidden="true">01/09</span>
+      <span>Madrid</span>
+    </div>
+    <h1 class="hx-line" id="hxLine"><span>Football as art</span><svg class="hx-mk" viewBox="0 0 1476 700" aria-hidden="true"><use href="#mk"/></svg><span>mok.visuals</span><svg class="hx-mk" viewBox="0 0 1476 700" aria-hidden="true"><use href="#mk"/></svg><span>Football as art</span><svg class="hx-mk" viewBox="0 0 1476 700" aria-hidden="true"><use href="#mk"/></svg><span>mok.visuals</span></h1>
+    <div class="hx-cards" id="hxCards"></div>
+    <div class="hx-foot">
+      <span class="scroll-cue"><svg><use href="#v"/></svg>Baja para ver más</span>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+<section class="band" id="trabajos">
+  <canvas class="ball" id="ball" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="doors-head">
+      <h2 class="display h2 rv">Trabajos<span class="ball-slot" id="ballSlot" aria-hidden="true"></span></h2>
+      <p class="lead rv wordlit" id="ballText">Dos formas de trabajar: para el jugador que quiere una imagen propia y para el club que quiere una identidad fuerte en redes.</p>
+    </div>
+    <div class="doors">
+      <a class="door rv" href="#jugadores" data-cursor="Ver">
+        <div class="door-art" id="doorP"></div>
+        <div class="door-top"><span>Para jugadores</span><span id="countP"></span></div>
+        <div><h3 class="display">Marca personal</h3><p>Matchdays, fichajes y piezas para tu perfil, cada semana con tu sello.</p><span class="go">Ver jugadores <svg width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><use href="#ar"/></svg></span></div>
+      </a>
+      <a class="door rv" href="#clubes" data-cursor="Ver">
+        <div class="door-art" id="doorC"></div>
+        <div class="door-top"><span>Para clubes</span><span id="countC"></span></div>
+        <div><h3 class="display">Social media rebrand</h3><p>Una identidad de temporada completa para las redes del club.</p><span class="go">Ver clubes <svg width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><use href="#ar"/></svg></span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="jugadores" style="padding-top:0">
+  <div class="wrap">
+    <div class="svc-head">
+      <div>
+        <p class="kicker rv"><svg><use href="#v"/></svg>Jugadores · Marca personal</p>
+        <h2 class="display h2 rv"><span>Tu imagen</span><span class="grad-text">también juega</span></h2>
+      </div>
+      <p class="lead rv">Un jugador con una imagen cuidada se diferencia. Cada jornada es una oportunidad de enseñar quién eres, hacer crecer tu perfil y llegar preparado a marcas y patrocinadores.</p>
+    </div>
+    <div class="perks">
+      <div class="perk rv"><h4><svg><use href="#v"/></svg>Más alcance</h4><p>Una pieza cuidada cada jornada se comparte más y hace que tu perfil se recuerde.</p></div>
+      <div class="perk rv"><h4><svg><use href="#v"/></svg>Marcas y patrocinadores</h4><p>Tu perfil es tu escaparate. Una imagen profesional pone más fácil que una marca quiera trabajar contigo.</p></div>
+      <div class="perk rv"><h4><svg><use href="#v"/></svg>Un sello propio</h4><p>Un estilo reconocible que te acompaña de un club a otro y de una temporada a la siguiente.</p></div>
+    </div>
+    <div class="cards" id="players"></div>
+  </div>
+</section>
+
+<section class="band" id="clubes" style="padding-top:0">
+  <div class="wrap">
+    <div class="svc-head">
+      <div>
+        <p class="kicker rv"><svg><use href="#v"/></svg>Clubes · Social media rebrand</p>
+        <h2 class="display h2 rv"><span>Un club se sigue</span><span class="grad-text">también en redes</span></h2>
+      </div>
+      <p class="lead rv">Una identidad coherente en redes hace que la afición se sienta parte del club, da a los patrocinadores un sitio en el que quieren estar y motiva al vestuario.</p>
+    </div>
+    <div class="perks">
+      <div class="perk rv"><h4><svg><use href="#v"/></svg>Afición</h4><p>Cada publicación con la identidad del club hace que la grada lo sienta suyo.</p></div>
+      <div class="perk rv"><h4><svg><use href="#v"/></svg>Patrocinadores</h4><p>Una cuenta cuidada y constante es el mejor escaparate para una marca.</p></div>
+      <div class="perk rv"><h4><svg><use href="#v"/></svg>Crecimiento</h4><p>Contenido reconocible que se comparte más y suma seguidores temporada tras temporada.</p></div>
+      <div class="perk rv"><h4><svg><use href="#v"/></svg>Vestuario</h4><p>A los jugadores les gusta verse bien representados. Lo comparten y les motiva.</p></div>
+    </div>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filtrar clubes"></div>
+    <div class="projects" id="projects"></div>
+  </div>
+</section>
+
+<section class="band impact" id="impacto">
+  <div class="wrap">
+    <div class="impact-head">
+      <div>
+        <p class="kicker rv"><svg><use href="#v"/></svg>Por qué importa</p>
+        <h2 class="display h2 rv"><span>Las redes también</span><span class="grad-text">ganan partidos</span></h2>
+      </div>
+      <p class="lead rv">Hoy la afición, los patrocinadores y los fichajes te conocen primero por tu perfil. Baja y mira qué cambia cuando un club o un jugador tiene una identidad propia.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="phone-wrap">
+        <div class="phone" aria-hidden="true"><div class="screen s1" id="screen">
+          <div class="notch"></div>
+          <div class="toast"><i><svg viewBox="0 0 24 24"><path d="M4 4h16v12H7l-3 3z"/></svg></i><div><b>Marca deportiva</b><small>Hola, nos encantaría colaborar con vosotros esta temporada…</small></div></div>
+          <div class="ph-top"><span>tu.club <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" stroke="#111" stroke-width="1.6" fill="none"/></svg></span><span>＋ ☰</span></div>
+          <div class="ph-prof"><div class="ph-av"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/></svg></div>
+            <div class="ph-stats"><div><b id="phPosts">96</b><small>publicaciones</small></div><div><b id="phFollow">1.240</b><small>seguidores</small></div><div><b>310</b><small>seguidos</small></div></div></div>
+          <div class="ph-bio"><b>Tu Club FS <span class="ph-badge" id="phBadge">+0 esta semana</span></b>Club de fútbol sala · Temporada 25/26</div>
+          <div class="ph-btns"><span>Seguir</span><span>Mensaje</span></div>
+          <div class="ph-grid"><div class="tile"><div class="t-plain" style="--d:0">Matchday<br>sábado 19:00</div><div class="t-art" style="--d:0"><img src="img/obra/el-barrio-matchday-porcinos-s.webp" alt="" loading="lazy"></div></div><div class="tile"><div class="t-plain" style="--d:1">¡Gol!</div><div class="t-art" style="--d:1"><img src="img/obra/manzanares-gol-leandrinho-s.webp" alt="" loading="lazy"></div></div><div class="tile"><div class="t-plain" style="--d:2">Partido<br>31 oct</div><div class="t-art" style="--d:2"><img src="img/obra/mario-gomez-matchday-mataro-s.webp" alt="" loading="lazy"></div></div><div class="tile"><div class="t-plain" style="--d:3">Alineación</div><div class="t-art" style="--d:3"><img src="img/obra/el-barrio-vii-inicial-s.webp" alt="" loading="lazy"></div></div><div class="tile"><div class="t-plain" style="--d:4">Jornada 10</div><div class="t-art" style="--d:4"><img src="img/obra/manzanares-matchday-barca-s.webp" alt="" loading="lazy"></div></div><div class="tile"><div class="t-plain" style="--d:5">Partido<br>en casa</div><div class="t-art" style="--d:5"><img src="img/obra/hugo-morales-matchday-alcorcon-s.webp" alt="" loading="lazy"></div></div><div class="tile"><div class="t-plain" style="--d:6">Nuevo<br>fichaje</div><div class="t-art" style="--d:6"><img src="img/obra/el-barrio-bienvenido-ubon-s.webp" alt="" loading="lazy"></div></div><div class="tile"><div class="t-plain" style="--d:7">Quinteto</div><div class="t-art" style="--d:7"><img src="img/obra/manzanares-quinteto-inicial-s.webp" alt="" loading="lazy"></div></div><div class="tile"><div class="t-plain" style="--d:8">Viajamos<br>a Jaén</div><div class="t-art" style="--d:8"><img src="img/obra/mario-gomez-matchday-jaen-s.webp" alt="" loading="lazy"></div></div></div>
+          <div class="ph-like"><i style="--k:0"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/></svg></i></div>
+        </div></div>
+        <span class="sim">Simulación ilustrativa con piezas de mok.visuals</span>
+      </div>
+      <div><p class="swipe">Desliza para ver el cambio <svg><use href="#v"/></svg></p><div class="isteps" id="isteps">
+        <div class="istep on" data-s="1"><div class="n">01 · Sin identidad</div><h3 class="display">Publicar por publicar</h3><p>Cada pieza de un estilo, plantillas genéricas y fotos sin tratar. El perfil existe, pero nadie se para a mirarlo.</p></div>
+        <div class="istep" data-s="2"><div class="n">02 · Con identidad</div><h3 class="display">Un perfil que se reconoce</h3><p>Un mismo sistema de color, tipografía y composición en cada matchday, gol o fichaje. La afición lo comparte y el perfil crece.</p><ul><li><svg><use href="#v"/></svg>Más alcance en cada publicación</li><li><svg><use href="#v"/></svg>La grada lo siente suyo</li><li><svg><use href="#v"/></svg>El vestuario lo comparte</li></ul></div>
+        <div class="istep" data-s="3"><div class="n">03 · Marcas y patrocinadores</div><h3 class="display">Un escaparate para marcas</h3><p>Un perfil cuidado y constante es el sitio donde una marca quiere aparecer. Más visibilidad para el patrocinador es más fácil renovarlo o atraer uno nuevo.</p><ul><li><svg><use href="#v"/></svg>Más valor para tus patrocinadores</li><li><svg><use href="#v"/></svg>Argumentos para buscar nuevos</li></ul></div>
+      </div></div>
+    </div>
+    <div class="big-stats" id="bigStats"></div>
+  </div>
+</section>
+
+<section class="ring-band" id="clientes" aria-labelledby="ringTitle">
+  <div class="ring-head">
+    <div>
+      <p class="kicker rv"><svg><use href="#v"/></svg>Clientes</p>
+      <h2 class="display rv" id="ringTitle">Han confiado<br>en mí</h2>
+    </div>
+    <p class="lead rv" style="max-width:26em">Clubes, torneos y profesionales del fútbol con los que he trabajado. Arrastra o baja para girar.</p>
+  </div>
+  <div class="ring-stage" id="ringStage"><div class="ring" id="ring"></div></div>
+  <p class="ring-cap" aria-live="off"><svg><use href="#v"/></svg>Ahora delante: <b id="ringName"></b></p>
+</section>
+
+<section class="band light" id="proceso">
+  <div class="wrap">
+    <p class="kicker rv"><svg><use href="#v"/></svg>Cómo trabajo</p>
+    <h2 class="display h2 rv">Del briefing<br>al matchday</h2>
+    <div class="steps">
+      <div class="step rv"><div class="n">01</div><h4>Briefing</h4><p>Me cuentas qué necesitas, para cuándo y para quién: jugador, club o campaña.</p></div>
+      <div class="step rv"><div class="n">02</div><h4>Propuesta</h4><p>Te enseño una primera dirección visual: color, tipografía y composición.</p></div>
+      <div class="step rv"><div class="n">03</div><h4>Diseño</h4><p>Desarrollo las piezas y las ajustamos juntos hasta que estén como las quieres.</p></div>
+      <div class="step rv"><div class="n">04</div><h4>Entrega</h4><p>Recibes cada pieza en los formatos de cada red, lista para publicar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sobre-mi">
+  <div class="wrap about">
+    <div class="app-stage rv" aria-label="Icono de app de mok.visuals"><div class="app-icon"><svg viewBox="0 0 1476 700"><use href="#mk"/></svg><span class="app-badge" id="appBadge">9+</span></div><span class="app-label">mok.visuals</span></div>
+    <div>
+      <p class="kicker rv"><svg><use href="#v"/></svg>El estudio</p>
+      <h2 class="display rv">Diseño con orden, pasión de grada</h2>
+      <p class="rv">mok.visuals es un estudio de diseño gráfico deportivo. Cada pieza se construye con método: composición, jerarquía y detalle, para que el impacto llegue antes de leer una sola palabra.</p>
+      <p class="rv">Trabajo con jugadores y clubes de fútbol, fútbol sala y Kings League. La idea es siempre la misma: que cada publicación se reconozca antes de leer el nombre.</p>
+      <div class="facts rv">
+        <div><b>Madrid</b><span>Base</span></div>
+        <div><b id="nPlayers">0</b><span>Jugadores</span></div>
+        <div><b id="nClubs">0</b><span>Clubes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contacto">
+  <div class="wrap">
+    <p class="kicker rv"><svg><use href="#v"/></svg>Contacto</p>
+    <form id="form" novalidate>
+      <p class="phrase rv">Hola mok.visuals, soy <input id="f-name" name="nombre" placeholder="tu nombre" autocomplete="name" aria-label="Tu nombre"> de <input id="f-club" name="club" placeholder="club o equipo" aria-label="Club o equipo">. Escribo como
+        <span class="opts" role="group" aria-label="Quién eres"><button type="button" class="opt" data-g="who" aria-pressed="false">jugador</button><button type="button" class="opt" data-g="who" aria-pressed="false">club</button><button type="button" class="opt" data-g="who" aria-pressed="false">marca</button></span>
+        y necesito
+        <span class="opts" role="group" aria-label="Qué necesitas"><button type="button" class="opt" data-g="need" aria-pressed="false">matchdays</button><button type="button" class="opt" data-g="need" aria-pressed="false">marca personal</button><button type="button" class="opt" data-g="need" aria-pressed="false">rebrand de redes</button><button type="button" class="opt" data-g="need" aria-pressed="false">otra cosa</button></span>
+        para <input id="f-when" name="fecha" placeholder="cuándo" aria-label="Para cuándo">.</p>
+      <div class="send-row rv">
+        <button class="btn btn-main" type="submit" data-roll>Preparar mensaje</button>
+        <p>O escríbeme directamente en Instagram: <a href="https://www.instagram.com/mok.visuals/" style="color:#fff;font-weight:600">@mok.visuals</a></p>
+      </div>
+      <p class="err" id="err" hidden></p>
+    </form>
+    <div class="out" id="out" hidden>
+      <pre id="msg"></pre>
+      <div class="row">
+        <button class="btn btn-main" id="copy" type="button" data-roll>Copiar mensaje</button>
+        <a class="btn btn-ghost" href="https://ig.me/m/mok.visuals" data-roll>Abrir Instagram</a>
+        <small id="copied" aria-live="polite"></small>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <h3 class="display">¿Jugamos la siguiente temporada juntos?</h3>
+      <div class="foot-links">
+        <a href="#jugadores">Jugadores</a><a href="https://www.instagram.com/mok.visuals/">Instagram</a>
+        <a href="#clubes">Clubes</a><a href="#contacto">Contacto</a>
+        <a href="#proceso">Proceso</a><a href="#sobre-mi">Estudio</a>
+      </div>
+    </div>
+  </div>
+  <div class="giant" id="giant" aria-label="mok.visuals"><span class="g1">mok<i>.</i></span><span class="g2">visuals</span></div>
+  <div class="wrap legal"><span>© <span id="yr"></span> mok.visuals · Football as art</span><span>Los escudos y marcas pertenecen a sus clubes. Las piezas marcadas como «Concepto» no son encargos oficiales.</span></div>
+</footer>
+
+<article class="page" id="page" aria-modal="true" role="dialog" aria-labelledby="pTitle" tabindex="-1"></article>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Visor de piezas">
+  <div class="lb-bar"><span id="lbCount"></span><button class="circ" id="lbClose" aria-label="Cerrar visor"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="lb-track" id="lbTrack"></div>
+  <div class="lb-nav"><button class="circ" id="lbPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="circ" id="lbNext" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+
+<script>
+{
+const IMG = 'img/obra/';
+const players = [
+  {id:'mario-gomez', name:'Mario Gómez', role:'Portero', club:'4 clubes · 1ª y 2ª División', clubs:['FS Móstoles', 'UA Ceutí', 'Ribera Navarra FS', 'Zambú CFS Pinatar'], sport:'Fútbol sala', league:'1ª y 2ª División', text:'Portero de fútbol sala. Sus carteles de matchday le han acompañado por cada club en el que ha jugado: FS Móstoles, UA Ceutí, Ribera Navarra en Primera y Zambú Pinatar. Cada jornada con su color y su composición, siempre con él como protagonista.', pieces:[
+    {f:'mario-mostoles-vs-pinatar', t:'Matchday vs Zambú Pinatar', m:'21 noviembre · Jornada 10', g:'FS Móstoles', w:787, h:1400},
+    {f:'mario-mostoles-vs-automotatizacion', t:'Matchday vs E. Automotatización', m:'26 septiembre · Pab. La Granja', g:'FS Móstoles', w:787, h:1400},
+    {f:'mario-gomez-matchday-jaen', t:'Matchday vs Avanza Jaén', m:'17 octubre · Pab. La Salobreja', g:'FS Móstoles', w:787, h:1400},
+    {f:'mario-ceuti-vs-leganes', t:'Matchday vs CD Leganés FS', m:'Domingo 22 febrero · 12:30', g:'UA Ceutí', w:787, h:1400},
+    {f:'mario-ceuti-vs-burela', t:'Matchday vs Burela FS', m:'Sábado 20 diciembre · P.M. Vista Alegre', g:'UA Ceutí', w:787, h:1400},
+    {f:'mario-ceuti-vs-melistar', t:'Matchday vs CD Melistar', m:'29 noviembre 2025 · Jornada 10', g:'UA Ceutí', w:787, h:1400},
+    {f:'mario-ceuti-vs-ibiza', t:'Matchday vs UD Ibiza Gasifred', m:'9 noviembre 2025 · Matchday 07', g:'UA Ceutí', w:787, h:1400},
+    {f:'mario-ceuti-vs-tafalla', t:'Matchday vs Tafa FS', m:'20 septiembre 2025 · Jornada 1', g:'UA Ceutí', w:787, h:1400},
+    {f:'mario-ribera-vs-peniscola', t:'Matchday vs Peñíscola FS', m:'1ª División · Pab. Ciudad de Tudela', g:'Ribera Navarra FS', w:787, h:1400},
+    {f:'mario-ribera-vs-osasuna-magna', t:'Matchday vs Osasuna Magna', m:'25 abril 2025 · Jornada 27', g:'Ribera Navarra FS', w:787, h:1400},
+    {f:'mario-ribera-vs-elpozo', t:'Matchday vs ElPozo Murcia', m:'5 abril · Palacio de los Deportes', g:'Ribera Navarra FS', w:787, h:1400},
+    {f:'mario-ribera-vs-palma', t:'Matchday vs Illes Balears Palma', m:'26 febrero · Jornada 20', g:'Ribera Navarra FS', w:787, h:1400},
+    {f:'mario-ribera-vs-valdepenas', t:'Matchday vs Viña Albali Valdepeñas', m:'Martes 18 febrero', g:'Ribera Navarra FS', w:787, h:1400},
+    {f:'mario-pinatar-vs-levante', t:'Matchday vs Levante UD FS', m:'07.12.24 · Jornada 12', g:'Zambú CFS Pinatar', w:787, h:1400},
+    {f:'mario-pinatar-vs-betis', t:'Matchday vs Real Betis', m:'30 noviembre · Jornada 11', g:'Zambú CFS Pinatar', w:787, h:1400},
+    {f:'mario-pinatar-16-nov', t:'Matchday', m:'Sábado 16 noviembre', g:'Zambú CFS Pinatar', w:787, h:1400},
+    {f:'mario-pinatar-vs-malaga', t:'Matchday vs Málaga FS', m:'02.11.2024', g:'Zambú CFS Pinatar', w:787, h:1400},
+    {f:'mario-pinatar-vs-colo-colo', t:'Matchday vs Colo Colo Zaragoza', m:'5 octubre · Jornada 3', g:'Zambú CFS Pinatar', w:787, h:1400}]},
+  {id:'hugo-morales', name:'Hugo Morales', role:'Dorsal 22', club:'EFS Ciudad de Torrejón', sport:'Fútbol sala', league:'2ª B División', text:'Jugador de la EFS Ciudad de Torrejón, dorsal 22. Carteles de matchday para su perfil a lo largo de la temporada: amarillo y morado del club, su silueta como fondo y la tipografía envolviéndole.', pieces:[
+    {f:'hugo-morales-matchday-alcorcon', t:'Matchday vs AD Alcorcón FS', m:'04 diciembre · PM Javi Limones', w:787, h:1400},
+    {f:'hugo-vs-tres-cantos', t:'Matchday vs Unión Tres Cantos FS', m:'21 noviembre · PM Javier Limones', w:787, h:1400},
+    {f:'hugo-vs-el-alamo', t:'Matchday vs F.S. El Álamo', m:'04.10.2026 · Matchday 03', w:787, h:1400},
+    {f:'hugo-vs-inter', t:'Matchday vs Inter JP Financial', m:'27 septiembre · Matchday 02', w:787, h:1400}]},
+  {id:'leninha', name:'Leninha', role:'Dorsal 3', club:'Selección de Portugal', sport:'Fútbol sala', league:'Mundial Femenino 2025', text:'Helena Nunes, Leninha, jugadora de la selección portuguesa de fútbol sala con el dorsal 3. Piezas para el Mundial de Futsal Femenino 2025 de Filipinas, en el que Portugal fue subcampeona: rojo y verde de la selección, collage de retratos y el trofeo como centro.', pieces:[
+    {f:'leninha-portugal-mundial', t:'Leninha · Portugal', m:'Mundial de Futsal Femenino 2025 · Filipinas', w:990, h:1400},
+    {f:'leninha-vice-campeas', t:'Vice-campeãs', m:'Mundial de Futsal Femenino 2025 · Filipinas', w:990, h:1400}]},
+  {id:'alex-monino', name:'Alex Moñino', role:'Dorsal 17', club:'Zambú CFS Pinatar', sport:'Fútbol sala', league:'2ª División', text:'Jugador del Zambú CFS Pinatar, dorsal 17. Carteles de matchday para su perfil: retrato grande, el escudo del rival como protagonista y cada jornada con su propia atmósfera.', pieces:[
+    {f:'alex-monino-vs-malaga', t:'Matchday vs Málaga FS', m:'02.11.2024 · 18:00', w:787, h:1400},
+    {f:'alex-monino-vs-lugo', t:'Matchday vs CD Lugo Sala', m:'Viernes 24 enero · 21:30', w:787, h:1400},
+    {f:'alex-monino-vs-melistar', t:'Matchday vs Melistar FS', m:'Sábado 9 noviembre · 18:00', w:787, h:1400}]},
+  {id:'pedrolas', name:'Pedrolas', role:'', club:'Atlético Mengíbar', sport:'Fútbol sala', league:'2ª División', text:'Jugador del Atlético Mengíbar. Cartel de matchday para su perfil: luna llena, rayos y el rojo del club para el partido contra ElPozo en Lorca.', pieces:[
+    {f:'pedrolas-vs-elpozo', t:'Matchday vs ElPozo', m:'Sábado 17 enero · Pab. Sebastián Moya, Lorca', w:787, h:1400}]},
+  {id:'alex-sola', name:'Alex Sola', role:'Dorsal 7', club:'3 clubes · LaLiga', clubs:['Getafe CF', 'Deportivo Alavés', 'Granada CF'], sport:'Fútbol', league:'LaLiga EA Sports y LaLiga Hypermotion', text:'Futbolista profesional. Carteles de matchday para su perfil en Primera y Segunda División: con el Getafe, con el Alavés en Mendizorroza y con el Granada en La Rosaleda. Cada club con sus colores y él siempre como protagonista.', pieces:[
+    {f:'alex-sola-malaga-granada', t:'Matchday · Málaga CF vs Granada CF', m:'06.09.2025 · La Rosaleda', w:787, h:1400},
+    {f:'alex-sola-getafe-barcelona', t:'Matchday · Getafe vs Barcelona', m:'Sábado 18 enero · Jornada 20', w:787, h:1400},
+    {f:'alex-sola-alaves-mallorca', t:'Matchday · Alavés vs Mallorca', m:'Mendizorroza · Jornada 26 LaLiga', w:787, h:1400}]},
+  {id:'marcos-rodriguez', name:'Marcos Rodríguez', role:'Jugador JOOLA', club:'Pickle Pro Tour', sport:'Pickleball', league:'Pickle Pro Tour · Pickleball Series', text:'Marcos Rodríguez Ruiz, jugador de pickleball y nuevo fichaje de JOOLA. Carteles para cada torneo del Pickle Pro Tour y de las Pickleball Series: horarios, sede y su imagen siempre en primer plano, con un color distinto para cada parada del circuito.', pieces:[
+    {f:'marcos-torre-del-mar', t:'Open Torre del Mar · 7.5K Series', m:'27-29 marzo 2026', w:787, h:1400},
+    {f:'marcos-joola', t:'New JOOLA player', m:'Anuncio de patrocinio', w:787, h:1400},
+    {f:'marcos-sevilla', t:'Top Series Challenge · Sevilla', m:'10-12 abril 2026', w:787, h:1400},
+    {f:'marcos-master-finals', t:'Pickleball Series · Máster Finals', m:'Sábado 20 diciembre · Dobles masculino', w:787, h:1400},
+    {f:'marcos-gran-canaria', t:'PPT Gran Canaria Open', m:'Game day', w:787, h:1400},
+    {f:'marcos-pickleball-series', t:'Pickleball Series', m:'Viernes 21 y sábado 22', w:787, h:1400},
+    {f:'marcos-mijas', t:'Pickle Pro Tour · Mijas', m:'Talent individual y doble mixto', w:787, h:1400},
+    {f:'marcos-barcelona', t:'PPT Barcelona · Fase de grupos', m:'Talent individual, doble mixto y doble masculino', w:787, h:1400}]},
+  {id:'dj-vali', name:'DJ Vali', role:'', club:'Salas y eventos', sport:'DJ', league:'', text:'DJ. Carteles para sus sesiones en salas y eventos de Madrid y Almería: un estilo distinto para cada noche, pero con su nombre siempre en grande y él en el centro. La marca personal también funciona fuera del fútbol.', pieces:[
+    {f:'dj-vali-la-bienve-nov', t:'DJ Vali · La Bienve', m:'14 noviembre · Arganda del Rey', w:787, h:1400},
+    {f:'dj-vali-slvj-lulis', t:'DJ Vali · LULI\'S en SLVJ Velázquez', m:'Sábado 14 noviembre · Madrid', w:1050, h:1400},
+    {f:'dj-vali-la-bienve-oct', t:'Vali · La Bienve', m:'Sábado 17 octubre · Arganda del Rey', w:787, h:1400},
+    {f:'dj-vali-capri-lulis', t:'DJ Vali · LULI\'S en Capri Sea Club', m:'Viernes 14 agosto · Vera, Almería', w:787, h:1400}]}
+];
+const clubs = [
+  {id:'el-barrio-fc', name:'El Barrio FC', comp:'Kings League', sport:'kings', type:'Oficial', year:'2025', pc:'#063845', pg:'rgba(0,225,235,.55)', text:'Identidad de redes de El Barrio FC para la Kings League: fichajes, matchday y siete inicial con un mismo sistema de color, tipografía y composición. El cian del escudo manda y el jugador siempre va en primer plano.', note:'Encargo oficial del club.', pieces:[
+    {f:'el-barrio-bienvenido-ubon', t:'Bienvenido · Cristian Ubón', m:'Fichaje', w:1120, h:1400},
+    {f:'el-barrio-matchday-porcinos', t:'Matchday vs Porcinos FC', m:'Jornada 1', w:1120, h:1400},
+    {f:'el-barrio-vii-inicial', t:'VII inicial', m:'Kings Cup · Jornada 1', w:1400, h:875},
+    {f:'el-barrio-bienvenido-baquero', t:'Bienvenido · Enric Baquero', m:'Fichaje', w:1120, h:1400},
+    {f:'el-barrio-victoria-porcinos', t:'Victoria · El Barrio FC 5-2 Porcinos FC', m:'Kings League · Jornada 1', w:1120, h:1400},
+    {f:'el-barrio-derrota-xbuyer', t:'Derrota · Xbuyer Team 5-4 El Barrio FC', m:'Kings League · Jornada 2', w:1120, h:1400},
+    {f:'el-barrio-presentacion', t:'Las piezas publicadas en el perfil del club', m:'Presentación del proyecto', w:1120, h:1400}]},
+  {id:'manzanares-fs', name:'Manzanares FS', full:'Quesos El Hidalgo Manzanares FS', comp:'Primera División', sport:'futsal', type:'Concepto', year:'', pc:'#0A2747', pg:'rgba(196,36,90,.5)', text:'Propuesta de social media rebrand para Quesos El Hidalgo Manzanares FS: gol, matchday y quinteto inicial. Celeste y granate del club, retrato en blanco y negro de fondo y titulares enormes que se leen a la primera en el móvil.', note:'Concepto no oficial: no es un encargo del club. Forma parte de la colección de rebrands de Primera División de fútbol sala.', pieces:[
+    {f:'manzanares-matchday-barca', t:'Matchday vs Barça', m:'Jornada 10', w:1050, h:1400},
+    {f:'manzanares-gol-leandrinho', t:'Gol · Leandrinho', m:'Pívot', w:1050, h:1400},
+    {f:'manzanares-quinteto-inicial', t:'Quinteto inicial', m:'Jornada 10', w:1050, h:1400}]},
+  {id:'sh-football', name:'SH Football', comp:'Academia de fútbol base · Barcelona', sport:'futbol', type:'Oficial', year:'2026/27', pc:'#0A2A6B', pg:'rgba(0,210,240,.55)', text:'Identidad de redes de SH Football, academia de fútbol base de Sant Boi de Llobregat (Barcelona), para la temporada 2026/27: inicio de temporada, clinics, campus de Navidad, torneos de invierno y eventos. La mayoría de piezas son trípticos pensados para el feed: tres publicaciones que, seguidas, forman una sola imagen en el perfil.', note:'Encargo oficial de la academia. Los trípticos se muestran como se ven en el feed, de tres en tres.', pieces:[
+    {f:'sh-121', set:['sh-120','sh-121','sh-119'], t:'Clinic de defensa · Alex Cano Campus', m:'Tríptico · sábado 24 de octubre', w:1050, h:1400},
+    {f:'sh-96', set:['sh-95','sh-96','sh-97'], t:'Nueva temporada 2026/27', m:'Tríptico para el feed · inicio de temporada', w:1050, h:1400},
+    {f:'sh-100', set:['sh-99','sh-100','sh-101'], t:'Clinic · Golpeo y finalización', m:'Tríptico · sábado 3 de octubre', w:1050, h:1400},
+    {f:'sh-106', set:['sh-105','sh-106','sh-107'], t:'Clinic · Regate y definición', m:'Tríptico · sábado 14 de noviembre', w:1050, h:1400},
+    {f:'sh-113', set:['sh-112','sh-113','sh-114'], t:'Último clinic del año', m:'Tríptico · sábado 28 de noviembre', w:1050, h:1400},
+    {f:'sh-103', set:['sh-102','sh-103','sh-104'], t:'Campus de Navidad', m:'Tríptico · 22-24 y 28-30 de diciembre', w:1050, h:1400},
+    {f:'sh-109', set:['sh-108','sh-109','sh-110'], t:'5 Winter Tournaments 2026/27', m:'Tríptico · torneos de invierno', w:1050, h:1400},
+    {f:'sh-116', set:['sh-115','sh-116','sh-117'], t:'Convocatoria · Prime Cup', m:'Tríptico · álbum de cromos S9 y S10', w:1050, h:1400},
+    {f:'sh-98', t:'Batalla de porteros', m:'Especial fin de año · 31 de diciembre de 2026', w:1050, h:1400},
+    {f:'sh-118', t:'Camiseta oficial · Batalla de porteros', m:'Presentación de la equipación', w:1050, h:1400},
+    {f:'sh-111', t:'Panera SH Football', m:'Sorteo de Navidad · 24 de diciembre de 2026', w:1050, h:1400}]},
+  {id:'central-cup-valencia', name:'Central Cup Valencia', comp:'Torneo de fútbol base · Valencia', sport:'futbol', type:'Oficial', year:'2027', pc:'#6B2A00', pg:'rgba(255,140,20,.6)', text:'Identidad de redes de la Central Cup, torneo de fútbol base en Torrent (Valencia), para su edición de 2027: el anuncio de la nueva edición y las piezas de equipos confirmados. Naranja del torneo como color único, fotos de los propios partidos con luz de atardecer y una plantilla limpia y repetible para cada club que se apunta.', note:'Encargo oficial del torneo. El anuncio es un tríptico para el feed y se muestra de tres en tres.', pieces:[
+    {f:'cc-123', set:['cc-122','cc-123','cc-124'], t:'Nueva edición', m:'Tríptico · anuncio de la edición 2027', w:1050, h:1400},
+    {f:'cc-125', t:'Team confirmed · Ribarroja CF', m:'Equipos confirmados 2027', w:1050, h:1400},
+    {f:'cc-126', t:'Team confirmed · Central Academy', m:'Equipos confirmados 2027', w:1050, h:1400}]},
+  {id:'villarreal-cf', name:'Villarreal CF', comp:'LaLiga EA Sports', sport:'futbol', type:'Concepto', year:'2025', pc:'#0B4A6B', pg:'rgba(240,215,80,.55)', text:'Propuesta de social media rebrand para el Villarreal CF: matchday, once inicial, gol y resultado final. Un sistema a dos tintas con el amarillo del submarino y un azul profundo, retratos en duotono y una firma manuscrita para los nombres de los jugadores.', note:'Concepto no oficial: no es un encargo del club.', pieces:[
+    {f:'villarreal-matchday-sevilla', t:'Matchday · Sevilla FC vs Villarreal CF', m:'23.09.2025 · Estadio Ramón Sánchez-Pizjuán', w:1120, h:1400},
+    {f:'villarreal-starting-xi', t:'Starting XI', m:'Sevilla FC vs Villarreal CF', w:1120, h:1400},
+    {f:'villarreal-gol-pepe', t:'Gol · Nicolas Pepe', m:'Villarreal 1-0 Athletic Club', w:1120, h:1400},
+    {f:'villarreal-final-athletic', t:'Final · Villarreal 1-0 Athletic Club', m:'LaLiga EA Sports', w:1120, h:1400}]},
+  {id:'melbourne-city', name:'Melbourne City FC', comp:'A-League (Australia)', sport:'futbol', type:'Concepto', year:'', pc:'#0A3D78', pg:'rgba(80,190,255,.6)', text:'Propuesta de social media rebrand para el Melbourne City FC: game day, once inicial, resultado final y piezas de jugador. Azul cielo del club, el skyline de Melbourne como firma recurrente en todas las piezas y titulares enormes que se leen al primer vistazo en el feed.', note:'Concepto no oficial: no es un encargo del club.', pieces:[
+    {f:'melbourne-gameday-victory', t:'Game day · Melbourne City vs Melbourne Victory', m:'AAMI Park · 7:30 PM', w:1120, h:1400},
+    {f:'melbourne-full-time', t:'Full time · Melbourne City 2-1 Melbourne Victory', m:'AAMI Park', w:1120, h:1400},
+    {f:'melbourne-100-baker', t:'100 partidos · Beckham Baker', m:'100 appearances for Melbourne City', w:1120, h:1400},
+    {f:'melbourne-starting-xi', t:'Your starting XI', m:'Melbourne City vs Melbourne Victory', w:1400, h:875},
+    {f:'melbourne-call-up-baker', t:'Call-up · Beckham Baker', m:'Convocado con Australia (Joeys)', w:1120, h:1400},
+    {f:'melbourne-presentacion', t:'Las piezas en el perfil del club', m:'Presentación del proyecto', w:1120, h:1400}]},
+  {id:'seleccion-argentina', name:'Selección Argentina', comp:'Mundial 2026', sport:'futbol', type:'Concepto', year:'2026', pc:'#123C7A', pg:'rgba(240,210,110,.5)', text:'Propuesta de social media para la Selección Argentina en el Mundial 2026: matchday y once inicial del segundo partido, contra Austria. Celeste y azul noche, estrellas doradas como hilo conductor y una tipografía serif con mucho carácter que remite a las tres copas.', note:'Concepto no oficial: no es un encargo de la AFA.', pieces:[
+    {f:'argentina-matchday-world-cup', t:'Matchday · World Cup', m:'Partido 2 · 22.06.2026 · 19:00', w:1120, h:1400},
+    {f:'argentina-starting-eleven', t:'Starting eleven', m:'Argentina vs Austria', w:1120, h:1400}]},
+  {id:'elpozo-murcia', name:'ElPozo Murcia FS', comp:'Primera División · Liga Prime Futsal', sport:'futsal', type:'Concepto', year:'2026/27', pc:'#4A1420', pg:'rgba(255,176,40,.5)', text:'Propuesta de social media rebrand para ElPozo Murcia FS en la temporada 2026/27: matchday, titulares, MVP y renovación. Granate profundo y amarillo como únicos colores, titulares enormes, nombres en firma manuscrita y un tratamiento cálido de la foto que une todas las piezas.', note:'Concepto no oficial: no es un encargo del club. Forma parte de la colección de rebrands de Primera División de fútbol sala.', pieces:[
+    {f:'elpozo-matchday-barca', t:'Matchday · ElPozo vs Barça', m:'01.01 · 20:30 · Palacio', w:1050, h:1400},
+    {f:'elpozo-adri-ribera-2027', t:'Renovación · Adri Ribera', m:'Con ganas de más · 2027', w:1050, h:1400},
+    {f:'elpozo-mvp-dener', t:'MVP · Dener Rodrigo', m:'vs Barça', w:1050, h:1400},
+    {f:'elpozo-titulares-1', f2:'elpozo-titulares-2', t:'Titulares', m:'ElPozo vs Barça · carrusel de 2 imágenes', w:1049, h:1400}]},
+  {id:'valdepenas', name:'Viña Albali Valdepeñas', comp:'Primera División · Liga Prime Futsal', sport:'futsal', type:'Concepto', year:'2026/27', pc:'#0B3FA0', pg:'rgba(110,235,80,.5)', text:'Propuesta de social media rebrand para el Viña Albali Valdepeñas: matchday, convocatoria, quinteto inicial, goles y resultado. Azul del club y un verde ácido inspirado en las vides de su camiseta, con sarmientos dibujados a mano enmarcando cada pieza y una serif con carácter para los titulares.', note:'Concepto no oficial: no es un encargo del club. Forma parte de la colección de rebrands de Primera División de fútbol sala.', pieces:[
+    {f:'valdepenas-matchday-barca', t:'Matchday · Valdepeñas vs Barça', m:'Jornada 1 · 13.09.2026 · 19:00', w:1050, h:1400},
+    {f:'valdepenas-quinteto', t:'Quinteto inicial', m:'Jornada 1', w:1050, h:1400},
+    {f:'valdepenas-full-time', t:'Full time · 6-0', m:'Valdepeñas vs Barça', w:1050, h:1400},
+    {f:'valdepenas-convocatoria', t:'Convocatoria', m:'Jornada 1 · 13.09.2026', w:1050, h:1400},
+    {f:'valdepenas-gol-carrasco', f2:'valdepenas-gol-tapias', t:'Goles · Carrasco y Tapias', m:'17\' 3-0 y 22\' 4-0 · stories', w:787, h:1400},
+    {f:'valdepenas-presentacion', t:'Las piezas en el perfil del club', m:'Presentación del proyecto', w:1050, h:1400}]}
+];
+const clubOrder = ['el-barrio-fc', 'sh-football', 'elpozo-murcia', 'melbourne-city', 'manzanares-fs', 'seleccion-argentina', 'villarreal-cf', 'central-cup-valencia', 'valdepenas'];
+clubs.sort((x, y) => clubOrder.indexOf(x.id) - clubOrder.indexOf(y.id));
+const sportName = {futsal:'Fútbol sala', kings:'Kings League', futbol:'Fútbol'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plural = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const allPieces = [...players.flatMap(p => p.pieces), ...clubs.flatMap(c => c.pieces)];
+
+/* letras que ruedan */
+document.querySelectorAll('[data-roll]').forEach(el => {
+  const t = el.textContent.trim();
+  el.setAttribute('aria-label', t);
+  el.innerHTML = '<span class="roll" aria-hidden="true">' + [...t].map((ch, i) => '<span style="--i:' + i + '">' + esc(ch) + '</span>').join('') + '</span>';
+});
+
+
+/* portada: la frase corre de izquierda a derecha y los diseños suben al hacer scroll */
+{
+const hx = $('#inicio'), line = $('#hxLine'), cardsBox = $('#hxCards'), countEl = $('#hxCount');
+const deck = [['hugo-morales', 'hugo-morales-matchday-alcorcon'], ['mario-gomez', 'mario-gomez-matchday-jaen'], ['elpozo-murcia', 'elpozo-adri-ribera-2027'], ['el-barrio-fc', 'el-barrio-matchday-porcinos'], ['leninha', 'leninha-portugal-mundial'], ['manzanares-fs', 'manzanares-quinteto-inicial']].map(([id, f, t]) => {
+  const pl = players.find(x => x.id === id), cl = clubs.find(x => x.id === id), d = pl || cl;
+  const pc = d.pieces.flatMap(p => p.set ? [p] : [p]).find(p => p.f === f || p.f2 === f) || d.pieces[0];
+  return {pc: pc.f === f ? pc : {...pc, f, t: t || pc.t, w: 787, h: 1400}, who: d.name, href: '#' + (pl ? 'jugador-' : 'club-') + d.id, tag: pl ? 'Jugador' : cl.type};
+});
+const N = deck.length;
+cardsBox.innerHTML = deck.map((c, i) => '<a class="hx-card' + (c.pc.w > c.pc.h ? ' wide' : '') + '" href="' + c.href + '" data-cursor="Ver" style="--cw:' + (c.pc.w > c.pc.h ? 'clamp(340px,44vw,720px)' : 'clamp(260px,29vw,460px)') + '"><img src="' + IMG + c.pc.f + '-s.webp" alt="' + esc(c.pc.t + ' · ' + c.who) + '" width="' + c.pc.w + '" height="' + c.pc.h + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '"><span class="n">' + String(i + 1).padStart(2, '0') + '/' + String(N).padStart(2, '0') + '</span><span class="cap"><span><b>' + esc(c.pc.t) + '</b><small>' + esc(c.who) + '</small></span><span class="tag ' + (c.tag === 'Oficial' ? 'of' : c.tag === 'Concepto' ? 'co' : '') + '">' + c.tag + '</span></span></a>').join('');
+const cards = [...cardsBox.children];
+const xs = [.14, .64, .32, .72, .08, .5, .22, .58, .38], rs = [-7, 6, -4, 8, -6, 5, -8, 4, -5];
+let lineW = 0, raf = 0, lastN = -1;
+const measure = () => { lineW = line.scrollWidth; req(); };
+const frame = () => {
+  raf = 0;
+  const vw = innerWidth, vh = innerHeight, r = hx.getBoundingClientRect();
+  const total = Math.max(1, r.height - vh);
+  const p = reduce ? .5 : Math.min(1, Math.max(0, -r.top / total));
+  if (r.bottom < 0 || r.top > vh) return;
+  line.style.transform = 'translate3d(' + (vw * .04 - p * Math.max(0, lineW - vw * .92)) + 'px,-50%,0)';
+  const span = .34, gap = (1 - span) / (N - 1) * 1.02;
+  let cur = 0;
+  cards.forEach((el, i) => {
+    const t = (p - (i * gap - .06)) / span;
+    const h = el.offsetHeight || 400, w = el.offsetWidth || 260;
+    const y = vh + 40 - t * (vh + h + 80);
+    const x = xs[i] * (vw - w);
+    const rot = rs[i] * (1 - t * .6);
+    el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) rotate(' + rot + 'deg)';
+    el.style.visibility = t < -.02 || t > 1.02 ? 'hidden' : 'visible';
+    if (t > .25) cur = i;
+  });
+  if (cur !== lastN) { lastN = cur; countEl.textContent = String(cur + 1).padStart(2, '0') + '/' + String(N).padStart(2, '0'); }
+};
+const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
+addEventListener('scroll', req, {passive: true});
+const hxRO = new ResizeObserver(measure); hxRO.observe(line);
+cards.forEach(c => c.querySelector('img').addEventListener('load', req));
+document.fonts && document.fonts.ready.then(measure);
+measure();
+}
+/* cinta */
+const mqItem = '<span>Football as art<svg><use href="#v"/></svg><span class="o">Matchdays</span><svg><use href="#v"/></svg>Marca personal<svg><use href="#v"/></svg><span class="o">Social media rebrand</span><svg><use href="#v"/></svg></span>';
+$('#mq').innerHTML = mqItem + mqItem;
+
+/* puertas */
+const pp = players.flatMap(p => p.pieces).slice(0, 3);
+const cp = [clubs[0].pieces[0], clubs[1].pieces[0], clubs[0].pieces[1]];
+$('#doorP').innerHTML = pp.map(p => '<img src="' + IMG + p.f + '-s.webp" alt="" loading="lazy">').join('');
+$('#doorC').innerHTML = cp.map(p => '<img src="' + IMG + p.f + '-s.webp" alt="" loading="lazy">').join('');
+$('#countP').textContent = plural(players.length, 'jugador', 'jugadores');
+$('#countC').textContent = plural(clubs.length, 'club', 'clubes');
+$('#nPlayers').textContent = players.length;
+$('#nClubs').textContent = clubs.length;
+
+/* cartas de jugador */
+$('#players').innerHTML = players.map(p => '<a class="card rv" href="#jugador-' + p.id + '" data-cursor="Abrir" data-tilt><div class="card-frame"><div class="card-img"><img src="' + IMG + p.pieces[0].f + '-s.webp" alt="' + esc(p.pieces[0].t + ', ' + p.name) + '" loading="lazy"></div><div class="card-body"><div class="card-tags"><span class="tag">' + esc(p.sport) + '</span>' + (p.role ? '<span class="tag">' + esc(p.role) + '</span>' : '') + '</div><h3 class="display">' + esc(p.name) + '</h3><div class="card-meta"><span>' + esc(p.club) + '</span><b>' + plural(p.pieces.length, 'pieza', 'piezas') + '</b></div></div><div class="card-shine"></div></div></a>').join('') + '<a class="card-you rv" href="#contacto" data-cursor="Hablemos"><div><span class="tag co">Tu turno</span><h3 class="display" style="margin-top:14px">¿El siguiente eres tú?</h3></div><div style="max-width:30em"><p>Jugador, jugadora o artista: cuéntame quién eres y preparamos tu imagen para esta temporada.</p><span class="go">Hablemos <svg width="14" height="14" stroke="currentColor" fill="none" stroke-width="2"><use href="#ar"/></svg></span></div></a>';
+
+/* clubes con filtros */
+const filterDefs = [['all', 'Todos'], ['Oficial', 'Oficial'], ['Concepto', 'Concepto'], ['|'], ['futbol', 'Fútbol'], ['futsal', 'Fútbol sala'], ['kings', 'Kings League']];
+let fType = 'all', fSport = 'all';
+$('#filters').innerHTML = filterDefs.map(([k, l]) => k === '|' ? '<span class="chip-sep" aria-hidden="true"></span>' : '<button class="chip" type="button" data-f="' + k + '" aria-pressed="' + (k === 'all') + '">' + l + '</button>').join('');
+const projCard = c => '<a class="proj rv" href="#club-' + c.id + '" data-type="' + c.type + '" data-sport="' + c.sport + '" data-cursor="Abrir" style="--pc:' + c.pc + ';--pg:' + c.pg + '"><div class="proj-art">' + (c.pieces[0].set ? c.pieces[0].set : c.pieces.slice(0, 3).map(p => p.f)).map(f => '<img src="' + IMG + f + '-s.webp" alt="" loading="lazy">').join('') + '</div><div class="proj-body"><div><div class="card-tags"><span class="tag ' + (c.type === 'Oficial' ? 'of' : 'co') + '">' + c.type + '</span><span class="tag">' + esc(c.comp) + '</span><span class="tag">' + plural(c.pieces.length, 'pieza', 'piezas') + '</span></div><h3 class="display">' + esc(c.name) + '</h3></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ar"/></svg></span></div></a>';
+$('#projects').innerHTML = clubs.map(projCard).join('') + '<p class="empty" id="empty" hidden>No hay proyectos con estos filtros todavía.</p>';
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const k = b.dataset.f;
+  if (k === 'all') { fType = 'all'; fSport = 'all'; }
+  else if (k === 'Oficial' || k === 'Concepto') fType = fType === k ? 'all' : k;
+  else fSport = fSport === k ? 'all' : k;
+  document.querySelectorAll('.chip').forEach(c => {
+    const f = c.dataset.f;
+    c.setAttribute('aria-pressed', f === 'all' ? (fType === 'all' && fSport === 'all') : (f === fType || f === fSport));
+  });
+  let n = 0;
+  document.querySelectorAll('#projects .proj').forEach(p => {
+    const ok = (fType === 'all' || p.dataset.type === fType) && (fSport === 'all' || p.dataset.sport === fSport);
+    p.classList.toggle('hide', !ok); if (ok) n++;
+  });
+  $('#empty').hidden = n > 0;
+});
+
+/* revelado al hacer scroll */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.rvv,#giant').forEach(el => io.observe(el));
+
+/* menú activo */
+const navLinks = [...document.querySelectorAll('.nav a[data-sec]')];
+const secIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.dataset.sec === e.target.id)); }), {rootMargin: '-45% 0px -50% 0px'});
+['jugadores', 'clubes', 'impacto', 'clientes', 'proceso', 'sobre-mi', 'contacto'].forEach(id => secIo.observe(document.getElementById(id)));
+
+/* menú móvil */
+const burger = $('#burger');
+const setMenu = open => { document.body.classList.toggle('menu-open', open); document.body.classList.toggle('lock', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú'); };
+burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+document.querySelectorAll('#mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+/* inclinación de cartas */
+if (!reduce && matchMedia('(hover:hover)').matches) {
+  document.addEventListener('pointermove', e => {
+    const c = e.target.closest && e.target.closest('[data-tilt]'); if (!c) return;
+    const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+    c.style.transform = 'perspective(900px) rotateY(' + (x - .5) * 10 + 'deg) rotateX(' + (.5 - y) * 10 + 'deg)';
+    c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+  });
+  document.addEventListener('pointerout', e => { const c = e.target.closest && e.target.closest('[data-tilt]'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; });
+}
+
+/* cursor propio */
+const cur = $('#cur'), curLabel = $('#curLabel');
+if (matchMedia('(pointer:fine) and (hover:hover)').matches) {
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+  const ring = cur.querySelector('.cur-ring'), dot = cur.querySelector('.cur-dot');
+  addEventListener('pointermove', e => {
+    x = e.clientX; y = e.clientY;
+    const t = e.target.closest && e.target.closest('[data-cursor]');
+    cur.classList.toggle('big', !!t); if (t) curLabel.textContent = t.dataset.cursor;
+  });
+  const loop = () => { rx += (x - rx) * .2; ry += (y - ry) * .2; dot.style.transform = 'translate(' + x + 'px,' + y + 'px)'; ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)'; requestAnimationFrame(loop); };
+  loop();
+}
+
+/* páginas de proyecto */
+const page = $('#page');
+const order = [...players.map(p => ({k: 'jugador', d: p})), ...clubs.map(c => ({k: 'club', d: c}))];
+let lastScroll = 0, lbItems = [];
+const fig = (p, j) => p.set ? '<figure class="trip"><div class="trip-in">' + p.set.map((f, k) => '<button type="button" data-lb="' + (j + k) + '" data-cursor="Ampliar" aria-label="Ampliar ' + esc(p.t) + ' ' + (k + 1) + ' de 3"><img src="' + IMG + f + '.webp" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.t) + ' ' + (k + 1) + ' de 3" loading="lazy"></button>').join('') + '</div><figcaption><b>' + esc(p.t) + '</b><span>' + esc(p.m) + '</span></figcaption></figure>' : p.f2 ? '<figure class="pair"><div class="pair-in">' + [p.f, p.f2].map((f, k) => '<button type="button" data-lb="' + (j + k) + '" data-cursor="Ampliar" aria-label="Ampliar ' + esc(p.t) + ' ' + (k + 1) + ' de 2"><img src="' + IMG + f + '.webp" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.t) + ' ' + (k + 1) + ' de 2" loading="lazy"></button>').join('') + '</div><figcaption><b>' + esc(p.t) + '</b><span>' + esc(p.m) + '</span></figcaption></figure>' : '<figure><button type="button" data-lb="' + j + '" data-cursor="Ampliar" aria-label="Ampliar ' + esc(p.t) + '"><img src="' + IMG + p.f + '.webp" width="' + p.w + '" height="' + p.h + '" alt="' + esc(p.t) + '" loading="lazy"></button><figcaption><b>' + esc(p.t) + '</b><span>' + esc(p.m) + '</span></figcaption></figure>';
+const flatPieces = d => d.pieces.flatMap(p => p.set ? p.set.map((f, k) => ({f, t: p.t + ' (' + (k + 1) + '/3)', m: p.m})) : p.f2 ? [{f: p.f, t: p.t + ' (1/2)', m: p.m}, {f: p.f2, t: p.t + ' (2/2)', m: p.m}] : [p]);
+const galleryHTML = d => { let n = 0; return '<div class="gallery">' + d.pieces.map(p => { const h = fig(p, n); n += p.set ? p.set.length : p.f2 ? 2 : 1; return h; }).join('') + '</div>'; };
+const renderPage = (k, d) => {
+  const i = order.findIndex(o => o.d === d), nx = order[(i + 1) % order.length];
+  const isClub = k === 'club';
+  const spec = isClub
+    ? [['Club', d.full || d.name], ['Competición', d.comp], ['Deporte', sportName[d.sport]], ['Tipo', d.type], d.year && ['Año', d.year], ['Piezas', d.pieces.length]]
+    : [[d.clubs ? 'Clubes' : 'Club', d.clubs ? d.clubs.join(', ') : d.club], d.role && ['Posición', d.role], ['Deporte', d.sport], d.league && ['Categoría', d.league], ['Servicio', 'Marca personal'], ['Piezas', d.pieces.length]];
+  lbItems = flatPieces(d);
+  page.innerHTML = '<div class="page-bar"><a class="back" href="#' + (isClub ? 'clubes' : 'jugadores') + '"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Volver</a><a class="logo" href="#inicio" aria-label="Inicio"><svg fill="#fff" style="width:38px;height:18px"><use href="#mk"/></svg></a></div>'
+    + '<header class="page-hero"><div><p class="kicker"><svg><use href="#v"/></svg>' + (isClub ? 'Social media rebrand' : 'Marca personal') + '</p><h1 class="display" id="pTitle">' + esc(d.name) + '</h1><p class="lead">' + esc(d.text) + '</p></div><div><dl class="spec">' + spec.filter(Boolean).map(([a, b]) => '<dt>' + a + '</dt><dd>' + esc(b) + '</dd>').join('') + '</dl>' + (d.note ? '<div class="note"><svg><use href="#v"/></svg><span>' + esc(d.note) + '</span></div>' : '') + '</div></header>'
+    + galleryHTML(d)
+    + '<a class="next" href="#' + nx.k + '-' + nx.d.id + '" data-cursor="Ver"><div><small>Siguiente</small><b>' + esc(nx.d.name) + '</b></div><span class="arrow" style="width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2"><use href="#ar"/></svg></span></a>';
+};
+const route = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const m = h.match(/^(jugador|club)-(.+)$/);
+  const d = m && (m[1] === 'jugador' ? players : clubs).find(x => x.id === m[2]);
+  if (d) {
+    const swap = () => { renderPage(m[1], d); page.scrollTop = 0; };
+    if (!page.classList.contains('open')) { lastScroll = scrollY; swap(); requestAnimationFrame(() => { page.classList.add('open'); document.body.classList.add('lock'); page.focus({preventScroll: true}); }); }
+    else if (document.startViewTransition && !reduce) document.startViewTransition(swap); else swap();
+    document.title = d.name + ' · mok.visuals';
+  } else if (page.classList.contains('open')) {
+    page.classList.remove('open'); document.body.classList.remove('lock');
+    document.title = 'mok.visuals portfolio';
+    if (!h) scrollTo(0, lastScroll);
+  }
+};
+addEventListener('hashchange', route);
+
+/* visor */
+const lb = $('#lb'), track = $('#lbTrack');
+let lbIndex = 0;
+const lbGo = i => { lbIndex = (i + lbItems.length) % lbItems.length; track.children[lbIndex]?.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', inline: 'center', block: 'nearest'}); $('#lbCount').textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' + String(lbItems.length).padStart(2, '0'); };
+const lbOpen = i => {
+  track.innerHTML = lbItems.map(p => '<div class="lb-slide"><img src="' + IMG + p.f + '.webp" alt="' + esc(p.t) + '"><p>' + esc(p.t) + ' · ' + esc(p.m) + '</p></div>').join('');
+  lb.classList.add('open'); cur.classList.remove('big');
+  requestAnimationFrame(() => { track.children[i].scrollIntoView({inline: 'center', block: 'nearest'}); lbGo(i); });
+  $('#lbClose').focus();
+};
+const lbClose = () => lb.classList.remove('open');
+page.addEventListener('click', e => { const b = e.target.closest('[data-lb]'); if (b) lbOpen(+b.dataset.lb); });
+$('#lbClose').addEventListener('click', lbClose);
+$('#lbPrev').addEventListener('click', () => lbGo(lbIndex - 1));
+$('#lbNext').addEventListener('click', () => lbGo(lbIndex + 1));
+track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== lbIndex && i >= 0 && i < lbItems.length) { lbIndex = i; $('#lbCount').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(lbItems.length).padStart(2, '0'); } }, {passive: true});
+addEventListener('keydown', e => {
+  if (lb.classList.contains('open')) { if (e.key === 'Escape') lbClose(); if (e.key === 'ArrowRight') lbGo(lbIndex + 1); if (e.key === 'ArrowLeft') lbGo(lbIndex - 1); }
+  else if (e.key === 'Escape' && page.classList.contains('open')) location.hash = page.querySelector('.back').getAttribute('href');
+  else if (e.key === 'Escape' && document.body.classList.contains('menu-open')) setMenu(false);
+});
+
+/* contacto */
+document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.opt[data-g="' + b.dataset.g + '"]').forEach(o => o.setAttribute('aria-pressed', o === b && o.getAttribute('aria-pressed') !== 'true'));
+}));
+const pick = g => document.querySelector('.opt[data-g="' + g + '"][aria-pressed="true"]')?.textContent || '';
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#f-name').value.trim(), club = $('#f-club').value.trim(), when = $('#f-when').value.trim(), who = pick('who'), need = pick('need');
+  const miss = [!name && 'tu nombre', !need && 'qué necesitas'].filter(Boolean);
+  const err = $('#err');
+  if (miss.length) { err.textContent = 'Falta ' + miss.join(' y ') + '.'; err.hidden = false; return; }
+  err.hidden = true;
+  const msg = 'Hola mok.visuals, soy ' + name + (club ? ' de ' + club : '') + '.' + (who ? ' Escribo como ' + who + '.' : '') + ' Necesito ' + need + (when ? ' para ' + when : '') + '.';
+  $('#msg').textContent = msg; $('#out').hidden = false; $('#copied').textContent = '';
+  $('#out').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'nearest'});
+});
+$('#copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('#msg').textContent); $('#copied').textContent = 'Copiado. Pégalo en el chat de Instagram.'; }
+  catch (_) { $('#copied').textContent = 'No se ha podido copiar: selecciona el texto y cópialo a mano.'; }
+});
+
+
+/* anillo de clientes 3D: gira con el scroll, se puede arrastrar */
+{
+const logos = [{f:'real-madrid', n:'Real Madrid'}, {f:'sh-football-coach', n:'SH Football'}, {f:'el-barrio-fc', n:'El Barrio FC'}, {f:'bcn-junior', n:'BCN Junior'}, {f:'central-cup-valencia', n:'Central Cup Valencia'}, {f:'sb', n:'SocBlaugrana'}];
+const N = innerWidth < 600 ? 6 : 12, step = 360 / N;
+const stage = $('#ringStage'), ring = $('#ring'), nameEl = $('#ringName');
+ring.innerHTML = Array.from({length: N}, (_, i) => { const l = logos[i % logos.length]; return '<div class="ring-item"><img src="img/marcas/' + l.f + '.png" alt="' + (i < logos.length ? esc(l.n) : '') + '" draggable="false" loading="lazy"></div>'; }).join('');
+const items = [...ring.children];
+let R = 400, auto = 0, drag = 0, vel = 0, visible = false, down = null, lastFront = -1;
+const layout = () => {
+  const W = stage.clientWidth;
+  R = Math.min(W * (W < 600 ? .4 : .3), 440);
+  const w = W < 600 ? Math.min(84, W * .2) : Math.max(64, Math.min(2 * Math.PI * R / N * .62, 150));
+  ring.style.setProperty('--w', w + 'px');
+};
+const ringRO = new ResizeObserver(layout); ringRO.observe(stage);
+const frame = () => {
+  if (visible) {
+    if (!reduce && !down) auto += .05;
+    drag += vel; vel *= .92;
+    const a = auto + drag + (reduce ? 0 : scrollY * .12);
+    let best = -2, bi = 0;
+    items.forEach((el, i) => {
+      const t = i * step + a, c = Math.cos(t * Math.PI / 180);
+      const sn = Math.sin(t * Math.PI / 180), k = (c + 1) / 2, sc = .5 + .5 * k;
+      el.style.transform = innerWidth >= 600 ? 'rotateY(' + t + 'deg) translateZ(' + R + 'px)' : 'translate3d(' + (sn * R).toFixed(1) + 'px,' + ((c * R * .16) + sn * R * -.09).toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ') rotate(' + (-5 + sn * -6).toFixed(1) + 'deg)';
+      el.style.zIndex = innerWidth >= 600 ? '' : Math.round(k * 100);
+      el.style.opacity = (innerWidth >= 600 ? .12 + .88 * Math.pow(Math.max(0, c), 1.4) : .14 + .86 * Math.pow(k, 2.2)).toFixed(3);
+      if (c > best) { best = c; bi = i; }
+    });
+    if (bi !== lastFront) { lastFront = bi; nameEl.textContent = logos[bi % logos.length].n; }
+  }
+  requestAnimationFrame(frame);
+};
+const ringIo = new IntersectionObserver(es => { visible = es[0].isIntersecting; }, {rootMargin: '120px'});
+ringIo.observe(stage);
+stage.addEventListener('pointerdown', e => { down = {x: e.clientX, t: performance.now()}; vel = 0; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
+stage.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - down.x; down.x = e.clientX; drag += dx * .35; vel = dx * .35; });
+const up = () => { down = null; stage.classList.remove('drag'); };
+stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+layout(); frame();
+}
+
+/* impacto: estados del perfil simulado y cifras que suben */
+{
+const screen = $('#screen'), steps = [...document.querySelectorAll('.istep')];
+const follow = $('#phFollow'), posts = $('#phPosts'), badge = $('#phBadge');
+const states = {1: {f: 1240, p: 96, w: 0}, 2: {f: 38500, p: 132, w: 2400}, 3: {f: 100000, p: 148, w: 6100}};
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const fmtIG = n => n >= 10000 ? (n / 1000).toFixed(n < 99950 ? 1 : 0).replace('.0', '').replace('.', ',') + ' mil' : fmt(n);
+let cur = 1, shownF = 1240, shownP = 96, tw = null;
+const setState = n => {
+  if (n === cur) return; cur = n;
+  screen.className = 'screen s' + n;
+  steps.forEach(st => st.classList.toggle('on', +st.dataset.s === n));
+  const t = states[n], f0 = shownF, p0 = shownP, t0 = performance.now(), dur = reduce ? 1 : 1400;
+  badge.textContent = '+' + fmt(t.w) + ' esta semana';
+  cancelAnimationFrame(tw);
+  const tick = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3); shownF = f0 + (t.f - f0) * e; shownP = p0 + (t.p - p0) * e; follow.textContent = fmtIG(shownF); posts.textContent = fmt(shownP); if (k < 1) tw = requestAnimationFrame(tick); };
+  tw = requestAnimationFrame(tick);
+};
+const narrow = matchMedia('(max-width:600px)');
+let hoverStep = 0, stepRaf = 0;
+/* el paso activo es el que está más cerca del centro de la pantalla (o del carrusel en móvil); al pasar el ratón por encima manda el ratón */
+const pickStep = () => {
+  stepRaf = 0;
+  if (hoverStep) return setState(hoverStep);
+  let best = 1, bd = Infinity;
+  if (narrow.matches) {
+    if (!userSwipe) return;
+    const box = $('#isteps').getBoundingClientRect(), mid = box.left + box.width * .4;
+    steps.forEach(st => { const r = st.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = +st.dataset.s; } });
+  } else {
+    const mid = innerHeight * .5;
+    steps.forEach(st => { const r = st.getBoundingClientRect(), d = r.top > mid ? r.top - mid : r.bottom < mid ? mid - r.bottom : 0; if (d < bd) { bd = d; best = +st.dataset.s; } });
+  }
+  setState(best);
+};
+const reqStep = () => { if (!stepRaf) stepRaf = requestAnimationFrame(pickStep); };
+addEventListener('scroll', reqStep, {passive: true});
+addEventListener('resize', reqStep);
+$('#isteps').addEventListener('scroll', reqStep, {passive: true});
+/* móvil: al aparecer el teléfono la animación avanza sola (01 → 02 → 03); al salir de pantalla vuelve a 01 */
+let userSwipe = false, autoT = [];
+const isteps = $('#isteps');
+isteps.addEventListener('touchstart', () => { userSwipe = true; autoT.forEach(clearTimeout); }, {passive: true});
+const showCard = n => { const el = steps[n - 1]; isteps.scrollTo({left: el.offsetLeft - isteps.offsetLeft - parseFloat(getComputedStyle(isteps).paddingLeft || 0), behavior: reduce ? 'auto' : 'smooth'}); };
+const goAuto = n => { setState(n); showCard(n); };
+const phoneIo = new IntersectionObserver(es => es.forEach(e => {
+  if (!narrow.matches) return;
+  autoT.forEach(clearTimeout); autoT = [];
+  if (e.isIntersecting) {
+    userSwipe = false;
+    goAuto(1);
+    autoT.push(setTimeout(() => goAuto(2), 700), setTimeout(() => goAuto(3), 3200));
+  } else { userSwipe = false; goAuto(1); }
+}), {threshold: .35});
+phoneIo.observe($('.phone'));
+steps.forEach(st => {
+  st.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !narrow.matches) { hoverStep = +st.dataset.s; reqStep(); } });
+  st.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hoverStep = 0; reqStep(); } });
+});
+reqStep();
+steps.forEach(st => st.addEventListener('click', () => { userSwipe = true; autoT.forEach(clearTimeout); setState(+st.dataset.s); if (narrow.matches) st.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', inline: 'start', block: 'nearest'}); }));
+
+/* cifras grandes: suben al llegar y otra vez al pasar por encima.
+   EJEMPLO: sustituir por datos reales y quitar demo:true */
+const stats = [
+  {v: 38, pre: '+', suf: '%', lab: 'más seguidores en una temporada', sub: 'Crecimiento medio de los perfiles con identidad propia', demo: true},
+  {v: 2.4, dec: 1, suf: ' M', lab: 'impresiones en redes', sub: 'Alcance acumulado de las piezas publicadas', demo: true},
+  {v: 170, suf: '+', lab: 'piezas entregadas', sub: 'Matchdays, fichajes, alineaciones y rebrands'}
+];
+stats.splice(0, stats.length, ...stats.filter(st => !st.demo)); /* solo datos reales en la web pública */
+const box = $('#bigStats');
+box.innerHTML = stats.map((st, i) => '<div class="bstat" tabindex="0"><span class="i">0' + (i + 1) + '</span><span class="num" data-i="' + i + '">' + (st.pre || '') + '0' + (st.suf || '') + '</span><span class="lab">' + esc(st.lab) + '<small>' + esc(st.sub) + '</small>' + (st.demo ? '<span class="demo">Dato de ejemplo</span>' : '') + '</span></div>').join('');
+const rows = [...box.children];
+const count = (row, from) => {
+  const el = row.querySelector('.num'), st = stats[+el.dataset.i], dec = st.dec || 0, t0 = performance.now(), dur = reduce ? 1 : 1500;
+  cancelAnimationFrame(row._raf);
+  const tick = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4), v = from + (st.v - from) * e;
+    el.textContent = (st.pre || '') + v.toFixed(dec).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (st.suf || '');
+    if (k < 1) row._raf = requestAnimationFrame(tick); };
+  row._raf = requestAnimationFrame(tick);
+};
+const statIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { count(e.target, 0); statIo.unobserve(e.target); } }), {threshold: .4});
+rows.forEach(r => {
+  statIo.observe(r);
+  r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') count(r, 0); });
+  r.addEventListener('click', () => { r.classList.add('tap'); count(r, 0); setTimeout(() => r.classList.remove('tap'), 1600); });
+  r.addEventListener('focus', () => count(r, 0));
+});
+}
+
+/* balón mok.visuals: WebGL sin librerías. Pentágonos con el degradado de marca */
+{
+const sec = $('#trabajos'), cv = $('#ball'), slot = $('#ballSlot'), txt = $('#ballText');
+txt.innerHTML = txt.textContent.split(' ').map(w => '<span>' + esc(w) + '</span>').join(' ');
+const words = [...txt.children];
+const SIZE = 300, dpr = Math.min(2, devicePixelRatio || 1);
+cv.width = cv.height = SIZE * dpr;
+const gl = cv.getContext('webgl', {premultipliedAlpha: true, alpha: true, antialias: true});
+let draw = () => {};
+if (!gl) cv.classList.add('ball-css');
+else {
+  const phi = (1 + Math.sqrt(5)) / 2, ip = 1 / phi;
+  const norm = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+  const P = [], H = [];
+  for (const a of [-1, 1]) for (const b of [-1, 1]) { P.push([0, a, b * phi], [a, b * phi, 0], [b * phi, 0, a]); H.push([0, a * phi, b * ip], [a * ip, 0, b * phi], [a * phi, b * ip, 0]); }
+  for (const a of [-1, 1]) for (const b of [-1, 1]) for (const c of [-1, 1]) H.push([a, b, c]);
+  const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs = `precision highp float;uniform vec2 R;uniform mat3 M;uniform vec3 P[12];uniform vec3 H[20];
+  void main(){vec2 uv=(gl_FragCoord.xy*2.-R)/R.y;float r2=dot(uv,uv);float aa=2.5/R.y;float alpha=1.-smoothstep(1.-aa*2.,1.,r2);if(alpha<=0.)discard;
+  vec3 n=vec3(uv,sqrt(max(0.,1.-r2)));vec3 q=M*n;
+  float b1=-2.,b2=-2.;float pent=0.;vec3 pc=vec3(0.,0.,1.);
+  for(int i=0;i<12;i++){float d=dot(q,P[i]);if(d>b1){b2=b1;b1=d;pent=1.;pc=P[i];}else if(d>b2){b2=d;}}
+  for(int i=0;i<20;i++){float d=dot(q,H[i]);if(d>b1){b2=b1;b1=d;pent=0.;}else if(d>b2){b2=d;}}
+  float seam=1.-smoothstep(.003,.009,b1-b2);
+  vec3 c1=vec3(0.,.882,.922),c2=vec3(0.,.459,.769);
+  vec3 base=pent>.5?mix(c2,c1,.5+.5*q.y):vec3(.97,.98,.99);
+  if(pent>.5){vec3 up=abs(pc.y)>.9?vec3(1.,0.,0.):vec3(0.,1.,0.);vec3 tu=normalize(cross(up,pc));vec3 tv=cross(pc,tu);vec3 w=q-pc*dot(q,pc);
+  float sw=.35;float X=(dot(w,tu)/sw+.5)*1476.;float Y=(.5-dot(w,tv)/(sw*.4743))*700.;
+  float inM=step(0.,X)*step(X,828.)*step(0.,Y)*step(Y,700.)*step(346.*(1.-abs(X-414.)/414.),Y);
+  float inK=step(886.,X)*step(X,1476.)*step(0.,Y)*step(Y,700.)*step(X,1185.+291.*abs(Y-350.)/350.);
+  base=mix(base,vec3(.98),clamp(inM+inK,0.,1.));}
+  base=mix(base,vec3(.12,.16,.2),seam*.85);
+  vec3 L=normalize(vec3(-.45,.6,.75));float dif=max(dot(n,L),0.);
+  float spec=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),36.)*.55;
+  float rim=pow(1.-n.z,2.5)*.35;
+  vec3 col=base*(.28+.82*dif)+spec+rim*vec3(0.,.75,.9);
+  gl_FragColor=vec4(col*alpha,alpha);}`;
+  const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) cv.classList.add('ball-css');
+  else {
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform2f(gl.getUniformLocation(pr, 'R'), cv.width, cv.height);
+    gl.uniform3fv(gl.getUniformLocation(pr, 'P'), new Float32Array(P.map(norm).flat()));
+    gl.uniform3fv(gl.getUniformLocation(pr, 'H'), new Float32Array(H.map(norm).flat()));
+    const uM = gl.getUniformLocation(pr, 'M');
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0);
+    draw = (ax, ay) => {
+      const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+      gl.uniformMatrix3fv(uM, false, new Float32Array([cy, sx * sy, -cx * sy, 0, cx, sx, sy, -sx * cy, cx * cy]));
+      gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+  }
+}
+let spin = 0, spinV = 0, lastP = -1, raf = 0;
+const ease = t => 1 - Math.pow(1 - t, 3);
+const bez = (a, c, b, t) => (1 - t) * (1 - t) * a + 2 * (1 - t) * t * c + t * t * b;
+const update = () => {
+  raf = 0;
+  const sr = sec.getBoundingClientRect(), tr = slot.getBoundingClientRect(), vh = innerHeight, W = sr.width;
+  const p = reduce ? 1 : Math.min(1, Math.max(0, (vh - tr.top) / (vh * .62)));
+  const e = p * p * (3 - 2 * p);
+  const end = tr.width;
+  const big = Math.min(300, W * .55), size = big + (end - big) * Math.pow(p, 3.2);
+  /* recorrido en coordenadas de pantalla: entra por la izquierda a media altura, cruza y vuelve al punto final */
+  const sx = -big - 40, sy = vh * .36, cx = innerWidth * .95, cy = vh * .6;
+  const x = bez(sx, cx, tr.left, e) - sr.left, y = bez(sy, cy, tr.top, e) - sr.top;
+  cv.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + size / SIZE + ')';
+  cv.style.opacity = p <= 0 ? 0 : 1;
+  cv.classList.toggle('rest', p >= 1);
+  draw(e * 5.2 + spin * .6, e * 9.5 + spin);
+  const n = words.length;
+  words.forEach((w, i) => { const k = Math.min(1, Math.max(0, (e * 1.15 - i / n) / .18)); w.style.opacity = (.16 + .84 * k).toFixed(2); });
+  lastP = p;
+  if (Math.abs(spinV) > .001) { spin += spinV; spinV *= .95; req(); }
+};
+const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+addEventListener('scroll', req, {passive: true});
+addEventListener('resize', req);
+cv.addEventListener('pointerenter', () => { spinV += .12; req(); });
+cv.addEventListener('click', () => { spinV += .35; req(); });
+document.fonts && document.fonts.ready.then(req);
+req();
+}
+$('#yr').textContent = new Date().getFullYear();
+
+/* precarga y arranque */
+const pre = $('#pre');
+let seen = false;
+try { seen = sessionStorage.getItem('mk-intro') === '1'; sessionStorage.setItem('mk-intro', '1'); } catch (_) {}
+const start = () => { document.documentElement.classList.add('ready'); document.body.classList.add('ready'); route(); };
+if (reduce || seen) { pre.classList.add('gone'); start(); }
+else {
+  setTimeout(() => { pre.classList.add('out'); start(); }, 1150);
+  setTimeout(() => pre.classList.add('gone'), 2200);
+}
+}
+</script>
+
+</body>
+</html>
